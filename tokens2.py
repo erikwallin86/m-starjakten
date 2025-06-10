@@ -29,6 +29,8 @@ greek_symbols = [
     'φ', 'Χ', 'ψ', 'Ω', 'ς'  # sista: final sigma
 ]
 
+from plots import save_all_axes, new_fig
+
 # Rita ett token där vågorna matchar föregående token
 def draw_aligned_token(ax, idx):
     x = np.linspace(0, token_width, 500)
@@ -39,8 +41,11 @@ def draw_aligned_token(ax, idx):
         phase_offsets[i] += omega[i] * token_width
 
         # Facit
-        ax.text(0.5, 0.5, str(idx+1), transform=ax.transAxes,
-                ha='center', va='center', fontsize=20, alpha=0.3)
+        # ax.text(0.5, 0.5, str(idx+1), transform=ax.transAxes,
+        #         ha='center', va='center', fontsize=20, alpha=0.3)
+        # Greek
+        # ax.text(0.5, 0.5, greek_symbols[idx], transform=ax.transAxes,
+        #         ha='center', va='center', fontsize=24, fontweight='bold')
 
     ax.set_xlim(0, token_size)
     ax.set_ylim(0, token_size)
@@ -50,12 +55,16 @@ def draw_aligned_token(ax, idx):
 # Skapa PDF med alla tokens
 pdf_path = "sinus_tokens_aligned.pdf"
 with PdfPages(pdf_path) as pdf:
-    fig, axs = plt.subplots(rows, cols, figsize=(cols * token_size, rows * token_size))
-    axs = axs.flatten()
+    # fig, axs = plt.subplots(rows, cols, figsize=(cols * token_size, rows * token_size))
+    fig, axs = new_fig(rows, cols, figsize=(cols * token_size, rows * token_size))
+
+    axs = np.array(axs).flatten()
     for i in range(num_tokens):
         draw_aligned_token(axs[i], i)
-    plt.tight_layout()
-    pdf.savefig(fig)
-    plt.close()
+    fig.tight_layout()
+    fig.savefig(pdf_path)
+    save_all_axes(fig, pdf_path, delta=0.0, dpi=200)
+
+    # plt.close()
 
 print(f"PDF saved as {pdf_path}")
