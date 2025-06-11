@@ -1,0 +1,21 @@
+\documentclass[tikz,border=1mm]{standalone}
+\usepackage{amsmath}
+
+\begin{document}
+
+\begin{tikzpicture}
+% Antal rader och kolumner
+\foreach \i in {0,1,2,3,4} {
+    \foreach \j in {0,1,2,3,4} {
+      % \pgfmathsetmacro\a{\i*5+\j}
+        \pgfmathtruncatemacro{\a}{\i*5+\j}
+        % Rita en fyrkant (token)
+        \draw[thick] (\j, -\i) rectangle (\j+1, -\i-1);
+        \node[anchor=north west, inner sep=0] at (\j, -\i) {\includegraphics[width=1 cm]{split/sinus_tokens_aligned_\a.pdf}};
+        % Placera grekisk bokstav (från lista) i mitten
+        % \node at (\j+0.5, -\i-0.5) {\huge \alpha};
+    }
+}
+\end{tikzpicture}
+
+\end{document}
