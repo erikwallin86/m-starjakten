@@ -1,8 +1,6 @@
 \documentclass[tikz,border=1mm]{standalone}
 \usepackage{amsmath}
-
 \begin{document}
-
 \begin{tikzpicture}
 % Antal rader och kolumner
   \foreach \i in {0,1,2,3,4} {
@@ -20,6 +18,8 @@
 
 
 \foreach \idx/\letter in {
+% 
+% Start
   0/\phi,
   1/\alpha,
   2/\pi,
@@ -45,6 +45,8 @@
   22/\lambda,
   23/\xi,
   24/\eta,
+% End
+%
 } {
   \pgfmathtruncatemacro{\i}{int(\idx/5)}
   \pgfmathtruncatemacro{\j}{mod(\idx,5)}
