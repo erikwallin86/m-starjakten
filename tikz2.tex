@@ -19,6 +19,44 @@
       % \node at (\j+0.5, -\i-0.5) {\huge \alpha};
     }
   }
+
+
+\foreach \idx/\letter in {
+  0/\phi,
+  1/\alpha,
+  2/\pi,
+  3/\chi,
+  4/\beta,
+  5/\Omega,
+  6/\rho,
+  7/\theta,
+  8/\varrho,
+  9/\tau,
+  10/\gamma,
+  11/\psi,
+  12/\sigma,
+  13/\zeta,
+  14/\mu,
+  15/\nu,
+  16/\iota,
+  17/\delta,
+  18/\kappa,
+  19/\upsilon,
+  20/\epsilon,
+  21/\omega,
+  22/\lambda,
+  23/\xi,
+  24/\eta,
+} {
+  \pgfmathtruncatemacro{\i}{int(\idx/5)}
+  \pgfmathtruncatemacro{\j}{mod(\idx,5)}
+  \pgfmathsetmacro{\ii}{\i*1.2}
+  \node at (\j+0.5, -\ii-0.5) {\huge $\letter$};
+}
+
+
+
+
 \end{tikzpicture}
 
 \end{document}
