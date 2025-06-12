@@ -2,6 +2,9 @@ import random
 from pathlib import Path
 import subprocess
 
+version = 1
+
+
 # LaTeX-grekiska bokstäver (utan \omicron)
 letters = [
     r'\alpha', r'\beta', r'\gamma', r'\delta', r'\epsilon',
@@ -15,7 +18,7 @@ random.shuffle(letters)
 
 # Sökväg till ursprungsfil (måste laddas upp först)
 base_path = Path("tikz2.tex")
-output_path = Path("tikz2_001.tex")
+output_path = Path(f"tikz2_{version:03d}.tex")
 pdf_output = output_path.with_suffix(".pdf")
 
 # Kontrollera om källfilen finns
