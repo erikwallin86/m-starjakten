@@ -22,7 +22,7 @@
       \node[above right] at (\j, -\ii-1) {\tiny \v};
 
       % Print truth
-      \node[above left] at (\j+1, -\ii-1) {\tiny \a};
+      % \node[above left] at (\j+1, -\ii-1) {\tiny \a};
 
     }
   }
@@ -65,7 +65,7 @@
   \pgfmathtruncatemacro{\i}{int(\idx/5)}
   \pgfmathtruncatemacro{\j}{mod(\idx,5)}
   \pgfmathsetmacro{\ii}{\i*1.2}
-  \draw[black,thick] (\j, -\ii) rectangle (\j+1, -\ii-1);
+  \draw[white,thick] (\j, -\ii) rectangle (\j+1, -\ii-1);
   \node at (\j+0.5, -\ii-0.5) {\huge $\letter$};
 }
 \end{tikzpicture}
