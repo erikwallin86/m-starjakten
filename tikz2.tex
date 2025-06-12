@@ -1,6 +1,7 @@
 \documentclass[tikz,border=1mm]{standalone}
 \usepackage{amsmath}
 \begin{document}
+
 \begin{tikzpicture}
 
 \pgfmathtruncatemacro{\v}{1}
@@ -18,11 +19,13 @@
       \node[anchor=north west, inner sep=0] at (\j, -\ii) {\includegraphics[width=1 cm]{split/sinus_tokens_aligned_\a.pdf}};
 
       % Print version
-      \node[above right=-3] at (\j, -\ii-1) {\tiny \v};
+      \node[above right] at (\j, -\ii-1) {\tiny \v};
     }
   }
 
+\end{tikzpicture}
 
+\begin{tikzpicture}
 \foreach \idx/\letter in {
 % 
 % Start
@@ -57,7 +60,13 @@
   \pgfmathtruncatemacro{\i}{int(\idx/5)}
   \pgfmathtruncatemacro{\j}{mod(\idx,5)}
   \pgfmathsetmacro{\ii}{\i*1.2}
+  \draw[black,thick] (\j, -\ii) rectangle (\j+1, -\ii-1);
   \node at (\j+0.5, -\ii-0.5) {\huge $\letter$};
+
 }
+
 \end{tikzpicture}
+
+
+
 \end{document}
