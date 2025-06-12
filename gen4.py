@@ -27,16 +27,24 @@ if not base_path.exists():
 
 # Läs in källrader
 lines = base_path.read_text(encoding="utf-8").splitlines()
-start = lines[:25]
-end = lines[56:]
+start = lines[:3]
+end = lines[36:]
 
 # Sätt ihop ny LaTeX-kod
 output = []
 output.extend(start)
-output.append(r'\foreach \idx/\letter in {')
+
+# Add version
+output.append(f'\\pgfmathtruncatemacro{{\\v}}{{{version}}}')
+
+# % output.append(r'\pgfmathtruncatemacro{\v}{')
+# % output.append(f'{version}')
+# % output.append(r'}')
+
+output.append(r'\def\greekletterlist{')
 for idx, letter in enumerate(letters):
     output.append(f'  {idx}/{letter},')
-output.append(r'} {')
+output.append(r'}')
 output.extend(end)
 
 # Spara till ny fil
