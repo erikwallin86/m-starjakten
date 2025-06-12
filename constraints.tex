@@ -1,0 +1,25 @@
+\documentclass[a4paper,12pt,landscape]{article}
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+\pagestyle{empty}
+
+\newcommand{\constraintcard}[3]{
+  \node[draw, thick, minimum width=13cm, minimum height=5cm, anchor=north west, align=center, text width=12cm, font=\Large, fill=gray!10]
+    at (#1, #2) {#3};
+}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+
+% Rad 1
+\constraintcard{0cm}{0cm}{Ni måste viska till varandra}
+\constraintcard{0cm}{-5cm}{Efter varje försök måste hela gruppen klappa händerna}
+\constraintcard{0cm}{-10cm}{Bara en person i taget får tala}
+
+% Rad 2
+\constraintcard{14cm}{0cm}{Varje person får bara använda en av sina händer}
+\constraintcard{14cm}{-5cm}{}
+\constraintcard{14cm}{-10cm}{}
+
+\end{tikzpicture}
+\end{document}
