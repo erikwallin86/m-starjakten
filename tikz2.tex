@@ -72,4 +72,16 @@
 
 
 
+\begin{tikzpicture}
+\foreach \idx/\letter in \greekletterlist {
+  \pgfmathtruncatemacro{\i}{int(\idx/5)}
+  \pgfmathtruncatemacro{\jraw}{mod(\idx,5)}
+  \pgfmathtruncatemacro{\j}{4 - \jraw} % Spegelvänd kolumn
+  \pgfmathsetmacro{\ii}{\i*1.2 + 7} % Skjuter andra rutnätet neråt
+  \draw[black,thick] (\j, -\ii) rectangle (\j+1, -\ii-1);
+  \node at (\j+0.5, -\ii-0.5) {\huge $\letter$};
+}
+\end{tikzpicture}
+
+
 \end{document}
