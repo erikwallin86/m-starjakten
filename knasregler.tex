@@ -12,6 +12,9 @@
 \definecolor{gold}{HTML}{F2C14E}
 \newcommand{\cardw}{6.3}
 \newcommand{\cardh}{8.8}
+% Duplex offset of the back side [mm], measured with: python tokens.py --calibrate
+\newcommand{\backdx}{0}
+\newcommand{\backdy}{0}
 
 % Cards are placed by (column, row) in a 3x3 grid centered on the page
 
@@ -48,7 +51,7 @@
   \card[gold!35]{2}{2}{1f4a5}{Dubbel trubbel!\\[2mm]\Large Dra två nya kort. Båda gäller!}
 \end{tikzpicture}
 \newpage
-\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
   \foreach \c in {0,1,2} \foreach \r in {0,1,2} \back{\c}{\r};
 \end{tikzpicture}
 \end{document}

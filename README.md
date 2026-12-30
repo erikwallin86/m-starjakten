@@ -30,3 +30,15 @@ Resultatet hamnar i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf`:
 
 Skriv ut sida 1–2 dubbelsidigt (vänd längs långsidan) i 100 % skala, och facit separat.
 Vid självrättningen vänds korten kring långsidan (som en boksida), inte upp och ner, annars sitter vågorna inte ihop.
+
+## Dubbelsidig utskrift: justera baksidan
+Skrivare lägger ofta baksidan någon millimeter fel. Mät först:
+```
+python tokens.py --calibrate                # build/duplex_test_a4.pdf (--paper a3 för A3)
+```
+Skriv ut testsidan dubbelsidigt, håll den mot ljuset med sida 2 mot dig och läs av var de röda kryssen hamnar på linjalerna (mm).
+Använd värdena när du genererar korten:
+```
+python tokens.py --offset-x 1.5 --offset-y -1
+```
+För knasregel-korten: sätt samma värden i `\backdx` och `\backdy` i `knasregler.tex`.

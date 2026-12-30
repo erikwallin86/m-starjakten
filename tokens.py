@@ -14,6 +14,8 @@ Examples:
   python tokens.py                                  # 5x5 newyear on A4, teams 1-5
   python tokens.py --paper a3 --version 2           # only team 2, A3 for laminating
   python tokens.py --list                           # show available symbol sets
+  python tokens.py --calibrate                      # duplex test page -> build/duplex_test_a4.pdf
+  python tokens.py --offset-x 1.5 --offset-y -1     # shift the symbol side [mm], from the test page
 """
 import argparse
 import math
@@ -84,7 +86,7 @@ def cell_origin(row, col, rows, cols, w, h):
     return f"({x:.3f}cm,{y:.3f}cm)"
 
 
-def build_tex(symbols, rows, cols, w, h, version, paper):
+def build_tex(symbols, rows, cols, w, h, version, paper, offset=(0, 0)):
     color_name, color = TEAM_COLORS[(version - 1) % len(TEAM_COLORS)]
     inset = 0.07 * w
     frame = (rf"\draw[team, line width=0.05\cellw, rounded corners=0.1\cellw] "
@@ -116,8 +118,10 @@ def build_tex(symbols, rows, cols, w, h, version, paper):
         out.append(r"\end{scope}")
     out.append(r"\end{tikzpicture}\newpage")
 
-    # Page 2: symbol side, column-mirrored so it lands behind the right wave
-    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
+    # Page 2: symbol side, column-mirrored so it lands behind the right wave,
+    # shifted by the measured duplex offset
+    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, "
+               rf"xshift={offset[0]}mm, yshift={offset[1]}mm]")
     for k in range(n):
         r, c = divmod(k, cols)
         out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, cols - 1 - c, rows, cols, w, h)}}}]")
@@ -196,6 +200,49 @@ def facit_tex(symbols, rows, cols, version, color_name, frame_inset, paper):
     return out
 
 
+def compile_tex(tex):
+    for _ in range(2):  # twice for remember picture
+        subprocess.run(["pdflatex", "-interaction=nonstopmode", tex.name],
+                       cwd=tex.parent, check=True, stdout=subprocess.DEVNULL)
+
+
+def calibration_tex(paper):
+    """Duplex test page: crosses on page 1, mm rulers behind them on page 2.
+
+    Held against the light with page 2 facing you, the crosses shine through;
+    the ruler readings [mm] are the --offset-x / --offset-y to use.
+    """
+    page_w, page_h = PAPERS[paper]
+    dx, dy = page_w / 2 - MARGIN - 1.5, page_h / 2 - MARGIN - 1.5
+    points = [(0, 0), (-dx, dy), (dx, dy), (-dx, -dy), (dx, -dy)]
+    out = [rf"\documentclass[{paper}paper]{{article}}",
+           r"\usepackage[T1]{fontenc}\usepackage[margin=0pt]{geometry}\usepackage{tikz}"
+           r"\usepackage[sfdefault]{roboto}\pagestyle{empty}\begin{document}",
+           r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]",
+           r"\node[align=center, font=\large] at (0,4) {\bfseries Sida 1: testsida för dubbelsidig utskrift\\[2mm]"
+           r"Skriv ut dubbelsidigt (vänd längs långsidan) i 100\,\% skala.\\"
+           r"Håll arket mot ljuset med sida 2 mot dig och läs av var kryssen hamnar på linjalerna.};"]
+    for x, y in points:
+        out.append(rf"\draw[red, line width=0.3mm] ({x - 1},{y}) -- ({x + 1},{y}) ({x},{y - 1}) -- ({x},{y + 1});")
+    out.append(r"\end{tikzpicture}\newpage")
+    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
+    out.append(r"\node[align=center, font=\large] at (0,4) {\bfseries Sida 2\\[2mm]"
+               r"Läs av var det röda krysset syns (mm).\\"
+               r"Vågrätt värde = \texttt{--offset-x}, lodrätt värde = \texttt{--offset-y}.\\"
+               r"Samma värde vid alla kryss = ren förskjutning. Använd mittkrysset.};")
+    for x, y in points:
+        x = -x  # long-edge flip mirrors left/right
+        out.append(rf"\draw[thin] ({x - 1.5},{y}) -- ({x + 1.5},{y}) ({x},{y - 1.5}) -- ({x},{y + 1.5});")
+        for mm in range(-15, 16):
+            t = 0.25 if mm % 5 == 0 else 0.12
+            out.append(rf"\draw[thin] ({x + mm / 10},{y - t / 2}) -- ++(0,{t}) ({x - t / 2},{y + mm / 10}) -- ++({t},0);")
+            if mm % 5 == 0 and mm != 0:
+                out.append(rf"\node[font=\tiny, below=1pt] at ({x + mm / 10},{y - 0.12}) {{{mm}}};")
+                out.append(rf"\node[font=\tiny, left=1pt] at ({x - 0.12},{y + mm / 10}) {{{mm}}};")
+    out.append(r"\end{tikzpicture}\end{document}")
+    return "\n".join(out)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -207,12 +254,24 @@ def main():
     parser.add_argument("--aspect", type=float, default=1.3, help="card height / width")
     parser.add_argument("--version", type=int, nargs="+", default=[1, 2, 3, 4, 5],
                         help="one version per team; also the random seed")
+    parser.add_argument("--offset-x", type=float, default=0, help="shift symbol side right [mm]")
+    parser.add_argument("--offset-y", type=float, default=0, help="shift symbol side up [mm]")
+    parser.add_argument("--calibrate", action="store_true", help="make a duplex test page and exit")
     parser.add_argument("--list", action="store_true", help="list symbol sets and exit")
     args = parser.parse_args()
 
     if args.list:
         for name, syms in SYMBOL_SETS.items():
             print(f"{name:8s} {len(syms)} symbols")
+        return
+
+    build = Path("build")
+    build.mkdir(exist_ok=True)
+    if args.calibrate:
+        tex = build / f"duplex_test_{args.paper}.tex"
+        tex.write_text(calibration_tex(args.paper), encoding="utf-8")
+        compile_tex(tex)
+        print(tex.with_suffix(".pdf"))
         return
 
     n = args.rows * args.cols
@@ -226,17 +285,13 @@ def main():
     if args.cols * w > max_w or args.rows * h > max_h:
         parser.error(f"{args.cols}x{args.rows} cards of {w}x{h} cm do not fit on {args.paper}")
 
-    build = Path("build")
-    build.mkdir(exist_ok=True)
     for version in args.version:
         symbols = random.Random(version).sample(pool, n)
         name = f"tokens_{args.set}_{args.cols}x{args.rows}_{args.paper}_v{version:03d}"
         tex = build / f"{name}.tex"
-        tex.write_text(build_tex(symbols, args.rows, args.cols, w, h, version, args.paper),
-                       encoding="utf-8")
-        for _ in range(2):  # twice for remember picture
-            subprocess.run(["pdflatex", "-interaction=nonstopmode", tex.name],
-                           cwd=build, check=True, stdout=subprocess.DEVNULL)
+        tex.write_text(build_tex(symbols, args.rows, args.cols, w, h, version, args.paper,
+                                 (args.offset_x, args.offset_y)), encoding="utf-8")
+        compile_tex(tex)
         print(f"{build / name}.pdf")
 
 
