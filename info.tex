@@ -95,18 +95,19 @@
     % 4: memory at the door
     \node[num] at (12.3,4.6) {4};
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=2.1cm,
-          anchor=south] at (12.5,5.0) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
+          anchor=south] at (12.75,5.0) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
     % 5: place the cards
-    \foreach \i in {0,...,6}
-      \draw[fill=white, draw=night, thick] (6.65+\i*0.36,5.25) rectangle ++(0.3,0.38);
+    \begin{scope}[shift={(6.65,5.2)}]
+      \renewcommand{\kortW}{0.3}\renewcommand{\kortH}{0.39}
+      \kortrad{framkort}{1f37e,1f382,1f52e,1f941,1f389,2b50,1f36c}
+    \end{scope}
     \node[num] at (6.35,5.44) {5};
     \node[lbl, anchor=north] at (7.9,5.1) {laget lägger\\korten i en rad};
     % 6: flip and check
     \node[num] at (9.4,5.45) {6};
-    \begin{scope}[shift={(9.7,5.05)}]
-      \draw[white] (0,0) rectangle (1.5,0.83);
-      \draw[gold, thick, domain=0:1.5, samples=40] plot (\x, {0.42+0.28*sin(\x*360/0.75)});
-      \draw[cyan, thick, domain=0:1.5, samples=40] plot (\x, {0.42+0.28*sin(\x*360/1.1+60)});
+    \begin{scope}[shift={(9.65,5.1)}]
+      \renewcommand{\kortW}{0.5}\renewcommand{\kortH}{0.65}
+      \kortrad{vagkort}{0,1,2}
     \end{scope}
     \node[lbl, anchor=north] at (10.45,5.0) {vänd som en boksida:\\hela vågor = vinst!};
   \end{tikzpicture}}}
@@ -135,7 +136,7 @@
   \emo{1f3c1} Klara 5 av de 7 utmaningarna, så har ni alla 25 finalkort.
 \end{frame}
 
-\newcommand{\listutmaning}[4]{\item \emo{#2} #1}
+\newcommand{\listutmaning}[3]{\item \emo{#2} #1}
 \begin{frame}{Utmaningarna}
   \begin{multicols}{2}
     \begin{itemize}
@@ -244,17 +245,21 @@
     \centering
     \hl{1. En lång rad}\\[3mm]
     \begin{tikzpicture}[x=1cm, y=1cm]
-      \def\tints{{"yellow!60","cyan!45","magenta!40","green!45","orange!55"}}
-      \foreach \r in {0,...,4} {
-        \pgfmathsetmacro\t{\tints[\r]}
-        \foreach \c in {0,...,4}
-          \draw[fill=\t, draw=night] (\c*0.3,-\r*0.34) rectangle ++(0.28,0.3);
-        \foreach \c in {0,...,4}
-          \draw[fill=\t, draw=night] ({(\r*5+\c)*0.24},-2.6) rectangle ++(0.22,0.3);
-      }
-      \draw[-latex, gold, very thick] (0.75,-1.55) -- (0.75,-2.2);
-      \node[font=\tiny, text=white!80] at (0.1,-3.05) {1};
-      \node[font=\tiny, text=white!80] at (5.9,-3.05) {25};
+      \renewcommand{\kortW}{0.32}\renewcommand{\kortH}{0.42}
+      \begin{scope}[shift={(1.0,0.00)}] \kortrad{framkort}{1f387,1f37e,1f52e,1f381,1f382} \end{scope}
+      \begin{scope}[shift={(1.0,-0.47)}] \kortrad{framkort}{1f389,2744,1f680,1f319,1f388} \end{scope}
+      \begin{scope}[shift={(1.0,-0.94)}] \kortrad{framkort}{1f3a9,1f451,1f514,1f36d,1f3b5} \end{scope}
+      \begin{scope}[shift={(1.0,-1.41)}] \kortrad{framkort}{23f0,1f38a,26c4,1f384,1f942} \end{scope}
+      \begin{scope}[shift={(1.0,-1.88)}] \kortrad{framkort}{1f36c,1f370,1f3ba,1f941,2b50} \end{scope}
+      \draw[-latex, gold, very thick] (1.85,-1.95) -- (1.85,-2.45);
+      \begin{scope}[shift={(0,-3.05)}]
+        \kortrad{framkort}{1f387,1f37e,1f52e,1f381,1f382,1f389,2744}
+        \node[text=white, font=\small] at ({7*(\kortW+0.05)+0.25},{\kortH/2}) {\ldots};
+        \begin{scope}[shift={({7*(\kortW+0.05)+0.55},0)}] \framkort{2b50} \end{scope}
+        \foreach \n [count=\i from 0] in {1,...,7}
+          \node[font=\tiny, text=white!80, below] at ({\i*(\kortW+0.05)+\kortW/2},0) {\n};
+        \node[font=\tiny, text=white!80, below] at ({7*(\kortW+0.05)+0.55+\kortW/2},0) {25};
+      \end{scope}
     \end{tikzpicture}\\[2mm]
     \small Rad 1, sedan rad 2, \ldots
     \column{0.44\textwidth}
@@ -269,20 +274,6 @@
 \end{frame}
 
 
-% Exempel med riktiga vågor (samma våglängder som tokens.py)
-\newcommand{\kortW}{1.25}
-\newcommand{\kortH}{1.62}
-\newcommand{\vagkort}[1]{% #1 = position i facit (0, 1, 2, ...)
-  \draw[fill=white, draw=gray] (0,0) rectangle (\kortW,\kortH);
-  \foreach \col/\wl in {1F77B4/3.4, FF7F0E/4.6, 2CA02C/5.8, D62728/7.4, 9467BD/8.2} {
-    \definecolor{wc}{HTML}{\col}
-    \draw[wc, line width=1pt] plot[domain=0:1, samples=40, variable=\t]
-      ({\t*\kortW}, {\kortH*(0.5+0.38*sin(39.478*(#1+\t)/\wl r))});
-  }}
-\newcommand{\framkort}[1]{%
-  \draw[fill=white, draw=gray] (0,0) rectangle (\kortW,\kortH);
-  \draw[red!80!black, line width=1.2pt, rounded corners=1.5mm] (0.09,0.09) rectangle (\kortW-0.09,\kortH-0.09);
-  \node at (\kortW/2,\kortH/2) {\twemoji[height=0.75cm]{#1}};}
 % \exempelrad{y}{label}{emoji1,emoji2,emoji3}{k1,k2,k3}
 \newcommand{\exempelrad}[4]{%
   \node[anchor=east, font=\bfseries] at (-0.2,{#1+\kortH/2}) {#2};
@@ -300,7 +291,7 @@
     \exempelrad{0}{Fel \emo{274c}}{1f37e,1f52e,1f382}{0,2,1}
     \node[font=\scriptsize, text=white!80] at ({3*\kortW+0.95},{2.3+\kortH/2+0.3}) {vänd};
     \foreach \i in {1,2}
-      \draw[red, very thick] ({3*\kortW+1.8+\i*(\kortW+0.06)-0.03},{\kortH/2}) circle (0.32);
+      \draw[red, line width=1.8pt, dash pattern=on 3pt off 2pt] ({3*\kortW+1.8+\i*(\kortW+0.06)-0.03},{\kortH/2}) circle (0.32);
     \node[font=\scriptsize, text=white!80, anchor=north west] at ({3*\kortW+1.8},-0.05) {vågorna hoppar vid skarvarna};
     \node[font=\scriptsize, text=white!80, anchor=north west] at ({3*\kortW+1.8},2.25) {vågorna sitter ihop};
   \end{tikzpicture}
@@ -309,11 +300,9 @@
 \againframe{oversikt}
 
 % ======================= Instruktioner (en per utmaning, för utskrift) =======================
-\newcommand{\utmaningsslide}[4]{%
+\newcommand{\utmaningsslide}[3]{%
   \begin{frame}{\emo{#2} #1}
-    \large #4
-    \vfill
-    \small\textcolor{white!70}{Platser: \platser{#3}\quad·\quad Starta vid START-knappen\\Klarat? Ni får 5 finalkort och skriver upp er på topplistan}
+    \large #3
   \end{frame}}
 \utmaningslista{\utmaningsslide}
 

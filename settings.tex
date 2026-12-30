@@ -1,21 +1,40 @@
 % Shared settings for uppgifter.tex, topplista.tex and info.tex
 \newcommand{\startGap}{20}       % seconds between teams at the start of the final
 
+% ---- Kort som ser ut som de riktiga (kräver tikz och twemojis) ----
+% Storlek i cm; ändra lokalt med \renewcommand inne i en tikzpicture.
+\newcommand{\kortW}{1.25}
+\newcommand{\kortH}{1.62}
+% Vågsidan på kortet med position #1 (0, 1, 2, ...) i facit. Samma vågor som tokens.py.
+\newcommand{\vagkort}[1]{%
+  \draw[fill=white, draw=gray] (0,0) rectangle (\kortW,\kortH);
+  \foreach \col/\wl in {1F77B4/3.4, FF7F0E/4.6, 2CA02C/5.8, D62728/7.4, 9467BD/8.2} {
+    \definecolor{wc}{HTML}{\col}
+    \draw[wc, line width={\kortW*0.8pt}] plot[domain=0:1, samples=40, variable=\t]
+      ({\t*\kortW}, {\kortH*(0.5+0.38*sin(39.478*(#1+\t)/\wl r))});
+  }}
+% Symbolsidan med lagram (lag röd) och emoji #1
+\newcommand{\framkort}[1]{%
+  \draw[fill=white, draw=gray] (0,0) rectangle (\kortW,\kortH);
+  \draw[red!80!black, line width={\kortW*1pt}, rounded corners={0.12*\kortW cm}]
+    ({0.07*\kortW},{0.07*\kortW}) rectangle ({0.93*\kortW},{\kortH-0.07*\kortW});
+  \pgfmathsetlengthmacro{\emojiH}{0.6*\kortW*1cm}
+  \node at ({\kortW/2},{\kortH/2}) {\twemoji[height=\emojiH]{#1}};}
+% En rad kort: \kortrad{framkort|vagkort}{lista}
+\newcommand{\kortrad}[2]{%
+  \foreach \e [count=\i from 0] in {#2}
+    {\begin{scope}[shift={({\i*(\kortW+0.05)},0)}] \csname #1\endcsname{\e} \end{scope}}}
+
 % Hur korten vänds vid självrättningen: kring långsidan, som en boksida.
-% \vandkort[scale]{text color}  (kräver tikz)
+% \vandkort[scale]{linjefärg}
 \newcommand{\vandkort}[2][1]{%
-  \begin{tikzpicture}[scale=#1, transform shape, line width=0.8pt, baseline=(c.base)]
-    \draw[#2, fill=white] (0,0) rectangle (0.9,1.2);
-    \node[circle, fill=orange, inner sep=2.2pt] (c) at (0.45,0.6) {};
-    \draw[#2, dashed] (0.45,-0.25) -- (0.45,1.45);
-    \draw[#2, -latex] (0.05,1.33) arc[x radius=0.4, y radius=0.12, start angle=200, end angle=-20];
-    \draw[#2, -latex, thick] (1.15,0.6) -- (1.75,0.6);
-    \draw[#2, fill=white] (2.0,0) rectangle (2.9,1.2);
-    \begin{scope}[shift={(2.0,0)}]
-      \draw[blue!70!black, domain=0:0.9, samples=25] plot (\x, {0.6+0.3*sin(\x*360/0.7)});
-      \draw[red!80!black, domain=0:0.9, samples=25] plot (\x, {0.6+0.25*sin(\x*360/1.1+90)});
-    \end{scope}
+  \begin{tikzpicture}[scale=#1, transform shape, line width=0.8pt, baseline={(0,0.5)}]
+    \renewcommand{\kortW}{0.9}\renewcommand{\kortH}{1.17}
+    \framkort{1f37e}
+    \draw[#2, dashed] (0.45,-0.25) -- (0.45,1.42);
+    \draw[#2, -latex] (0.05,1.3) arc[x radius=0.4, y radius=0.12, start angle=200, end angle=-20];
+    \draw[#2, -latex, thick] (1.15,0.58) -- (1.75,0.58);
+    \begin{scope}[shift={(2.0,0)}] \vagkort{0} \end{scope}
   \end{tikzpicture}}
 
 \newcommand{\antalKubb}{X}        % antal kubbar i "Stapla kubb"
-\newcommand{\platser}[1]{\ifnum#1=1 1 lag i taget\else #1 lag samtidigt\fi}
