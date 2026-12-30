@@ -6,13 +6,14 @@
 | `utmaningar.tex` | Alla utmaningar (namn, emoji, platser, instruktion) på ett ställe |
 | `uppgifter.tex` | En A4-sida per utmaning + finalen, för utskrift |
 | `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
+| `start.tex` | Stor grön START-knapp, läggs vid knasregel-högen |
 | `knasregler.tex` | Knasregel-kort i pokerformat: sida 1 framsidor, sida 2 baksidor (dubbelsidigt) |
 | `settings.tex` | Gemensamma inställningar: sekunder per poäng, max försprång |
 | `tokens.py` | Finalkort + facit till finalen |
 
 Kompilera dokumenten:
 ```
-latexmk -pdf info.tex uppgifter.tex topplista.tex knasregler.tex
+latexmk -pdf info.tex uppgifter.tex topplista.tex knasregler.tex start.tex
 ```
 
 ## Finalkort

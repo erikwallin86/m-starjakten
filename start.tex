@@ -1,0 +1,27 @@
+% START-knapp: läggs vid knasregel-högen. Skriv ut i färg.
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0pt]{geometry}
+\usepackage[sfdefault]{roboto}
+\usepackage{tikz}
+\usepackage{twemojis}
+\pagestyle{empty}
+\definecolor{knapp}{HTML}{2EAD4B}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+  \node[font=\Huge\bfseries] at (0,11.5) {Mästarjakten};
+  % Button: base, shadow and dome
+  \fill[black!70] (0,0.9) ellipse (8.2 and 7.9);
+  \fill[knapp!55!black] (0,1.4) circle (7.4);
+  \shade[ball color=knapp] (0,1.9) circle (7.0);
+  \node[font=\fontsize{100}{100}\selectfont\bfseries, text=white] at (0,1.9) {START};
+  % Instructions
+  \node[align=left, font=\LARGE, anchor=north] at (0,-7.8) {%
+    1.\ Dra en knasregel \twemoji[height=1em]{1f92a}\\[2mm]
+    2.\ Tryck på knappen!\\[2mm]
+    3.\ Spring till en utmaning med ledig plats};
+  \node[align=center, font=\Large\bfseries, text=red!75!black, anchor=north] at (0,-11.2) {%
+    Bröt ni mot knasregeln? Tillbaka hit, tryck och börja om!};
+\end{tikzpicture}
+\end{document}

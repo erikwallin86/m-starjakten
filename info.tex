@@ -38,12 +38,13 @@
       arr/.style={-latex, gold, very thick},
       lbl/.style={text=white!85, align=center},
       num/.style={circle, fill=gold, text=night, font=\tiny\bfseries, inner sep=1pt},
-      room/.style={draw=white!70, thick, fill=white!8!night}]
+      room/.style={draw=white!70, thick, fill=white!8!night},
+      startbox/.style={box, draw=green!60, fill=green!45!black, text=white}]
 
     % ---------- Utmaningar ----------
     \node[font=\normalsize\bfseries, text=gold] at (2.7,8.0) {1. Utmaningar};
     \node[lbl] at (2.7,7.55) {samla poäng och finalkort};
-    \node[box] (a) at (1.0,6.6) {\emo{1f0cf} Dra en\\knasregel};
+    \node[startbox] (a) at (1.0,6.6) {\textbf{START}\\knasregel + tryck};
     \node[box] (b) at (3.7,6.6) {\emo{1f914} Välj\\utmaning};
     \node[box] (c) at (3.7,4.8) {\emo{1f4aa} Försök!};
     \node[box, diamond, aspect=2.2, text width=0.9cm, inner sep=0.5pt, rounded corners=0pt] (d) at (3.7,3.1) {Klarat?};
@@ -52,10 +53,11 @@
     \draw[arr] (b) -- (c);
     \draw[arr] (c) -- (d);
     \draw[arr] (d.east) to[out=0, in=0, looseness=1.3] node[lbl, fill=night, inner sep=1pt] {nej} (c.east);
-    \draw[arr, dashed] (c.west) -- node[below left=-1mm, lbl] {avbryt} (a.south east);
+    \draw[arr, dashed, red!70] (c.west) -- node[pos=0.35, above right=-0.5mm, lbl] {bröt regeln\\/ avbryt} (a.south east);
     \draw[arr] (d) -- node[above, lbl] {ja} (e);
     \draw[arr] (e) -- node[left, lbl] {nästa} (a);
-    \node[lbl] at (2.7,1.5) {Topplistan: 5, 4, 3, 2, 1 p i tur och ordning\\[1mm]
+    \node[lbl] at (2.7,1.4) {\textcolor{red!60}{\bfseries Bröt knasregeln:} tillbaka till START,\\tryck och börja om\\[1mm]
+                             \textbf{Avbryt:} tillbaka till START, dra en ny\\[1mm]
                              \hl{Dubbel trubbel}: dra två nya kort\\[1mm]
                              Klara 5 av 7 utmaningar = alla 25 finalkort};
 
@@ -95,10 +97,10 @@
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=2.1cm,
           anchor=south] at (12.5,5.0) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
     % 5: place the cards
-    \foreach \i in {0,...,4} \foreach \j in {0,1}
-      \draw[fill=white] (6.9+\i*0.36,5.05+\j*0.45) rectangle ++(0.3,0.38);
-    \node[num] at (6.45,5.45) {5};
-    \node[lbl, anchor=north] at (7.75,4.95) {laget lägger korten};
+    \foreach \i in {0,...,6}
+      \draw[fill=white, draw=night, thick] (6.65+\i*0.36,5.25) rectangle ++(0.3,0.38);
+    \node[num] at (6.35,5.44) {5};
+    \node[lbl, anchor=north] at (7.9,5.1) {laget lägger\\korten i en rad};
     % 6: flip and check
     \node[num] at (9.4,5.45) {6};
     \begin{scope}[shift={(9.7,5.05)}]
@@ -106,7 +108,7 @@
       \draw[gold, thick, domain=0:1.5, samples=40] plot (\x, {0.42+0.28*sin(\x*360/0.75)});
       \draw[cyan, thick, domain=0:1.5, samples=40] plot (\x, {0.42+0.28*sin(\x*360/1.1+60)});
     \end{scope}
-    \node[lbl, anchor=north] at (10.45,4.95) {vänd som en boksida:\\hela vågor = vinst!};
+    \node[lbl, anchor=north] at (10.45,5.0) {vänd som en boksida:\\hela vågor = vinst!};
   \end{tikzpicture}}}
 \end{frame}
 
@@ -120,16 +122,16 @@
 \end{frame}
 
 \begin{frame}{Så går en utmaning till}
-  \small
-  \begin{enumerate}
-    \item Dra en \hl{knasregel} \emo{1f92a}
-    \item Välj en utmaning med \hl{ledig plats}
-    \item Försök tills ni klarar den \emo{1f4aa}\\
-          Bryter ni mot knasregeln börjar ni om.
+  \footnotesize
+  \begin{enumerate}\setlength{\itemsep}{0pt}
+    \item Gå till \hl{START}: dra en \hl{knasregel} \emo{1f92a} och tryck på knappen \emo{1f7e2}
+    \item Spring till en utmaning med \hl{ledig plats}
+    \item Försök tills ni klarar den \emo{1f4aa}
     \item Klarat! Ni får \hl{5 finalkort} \emo{1f381} och skriver upp er på \hl{topplistan} \emo{1f4dd}
   \end{enumerate}
   \vspace{2mm}
-  \emo{1f6aa} Går det inte? Ni får \hl{avbryta}, dra en ny knasregel och välja igen.\\[2mm]
+  \emo{26a0} \textbf{Bröt ni mot knasregeln?} Tillbaka till START, tryck och börja om utmaningen.\\[1mm]
+  \emo{1f6aa} \textbf{Går det inte?} Avbryt: tillbaka till START och dra en ny knasregel.\\[1mm]
   \emo{1f3c1} Klara 5 av de 7 utmaningarna, så har ni alla 25 finalkort.
 \end{frame}
 
@@ -145,19 +147,21 @@
 \end{frame}
 
 \begin{frame}{Knasregler \emo{1f92a}}
+  Gäller tills ni klarat utmaningen.\\
+  Bryter ni mot den: \hl{tillbaka till START} och börja om!\\[3mm]
   \begin{columns}[T]
-    \column{0.5\textwidth}
-    Gäller tills ni klarat utmaningen. Till exempel:
-    \begin{itemize}
+    \column{0.52\textwidth}
+    \small Till exempel:
+    \begin{itemize}\setlength{\itemsep}{0pt}
       \item Vuxna får inte prata \emo{1f910}
-      \item Ni måste viska till varandra \emo{1f92b}
+      \item Ni måste viska \emo{1f92b}
       \item Tilltala varandra med efternamn \emo{1f3a9}
     \end{itemize}
-    \column{0.45\textwidth}
+    \column{0.44\textwidth}
     \centering
     \begin{tikzpicture}
-      \node[draw=gold, fill=gold!25, text=night, thick, minimum width=4.4cm, minimum height=3cm,
-            align=center, rounded corners] {\Large\bfseries Dubbel trubbel\\[2mm]\normalsize Dra två nya kort.\\Båda gäller!};
+      \node[draw=gold, fill=gold!25, text=night, thick, minimum width=4.2cm, minimum height=2.6cm,
+            align=center, rounded corners] {\large\bfseries Dubbel trubbel\\[2mm]\small Dra två nya kort.\\Båda gäller!};
     \end{tikzpicture}
   \end{columns}
 \end{frame}
@@ -307,7 +311,7 @@
   \begin{frame}{\emo{#2} #1}
     \large #4
     \vfill
-    \small\textcolor{white!70}{Platser: \platser{#3}\quad·\quad Dra en knasregel innan ni börjar\\Klarat? Ni får 5 finalkort och skriver upp er på topplistan}
+    \small\textcolor{white!70}{Platser: \platser{#3}\quad·\quad Starta vid START-knappen\\Klarat? Ni får 5 finalkort och skriver upp er på topplistan}
   \end{frame}}
 \utmaningslista{\utmaningsslide}
 
