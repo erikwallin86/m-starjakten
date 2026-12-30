@@ -55,7 +55,9 @@ TEAM_COLORS = [("röd", "red!80!black"), ("blå", "blue!75!black"), ("grön", "g
 
 PAPERS = {"a4": (21.0, 29.7), "a3": (29.7, 42.0)}  # [cm]
 MARGIN = 1.5  # [cm], keeps printers and duplex offset happy
-FACIT_TITLE = 2.5  # [cm] room for the facit heading
+FACIT_HEADER = 5.0  # [cm] title + line schematic above the facit grid
+FACIT_ROW_GAP = 0.9  # [cm] room for the return arrows
+ROW_TINTS = ["yellow!35", "cyan!22", "magenta!15", "green!22", "orange!28", "blue!12", "red!12"]
 
 
 def wave_paths(k, w, h):
@@ -126,22 +128,72 @@ def build_tex(symbols, rows, cols, w, h, version, paper):
     out.append(r"\end{tikzpicture}\newpage")
 
     # Page 3: facit, symbols in reading order
-    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
-    top = rows / 2 * h
-    out.append(rf"\node[font=\Huge\bfseries, above] at (0,{top + 1.5}cm) {{Facit}};")
-    out.append(rf"\node[font=\large, above] at (0,{top + 0.4}cm) "
-               rf"{{\textcolor{{team}}{{\bfseries Lag {color_name}}} (version {version}) -- läs radvis från vänster till höger}};")
-    for k in range(n):
-        r, c = divmod(k, cols)
-        out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, c, rows, cols, w, h)}}}]")
-        out.append(rf"\draw[thick] (0,0) rectangle ({w},{h});")
-        out.append(frame)
-        out.append(rf"\node at ({w / 2},{h / 2}) {{{symbols[k]}}};")
-        out.append(rf"\node[anchor=north west, font=\scriptsize, gray] at (0,{h}) {{{k + 1}}};")
-        out.append(r"\end{scope}")
-    out.append(r"\end{tikzpicture}")
+    out.extend(facit_tex(symbols, rows, cols, version, color_name, frame_inset=0.07, paper=paper))
     out.append(r"\end{document}")
     return "\n".join(out)
+
+def facit_tex(symbols, rows, cols, version, color_name, frame_inset, paper):
+    """Facit page: square cells (not cut out), rows separated by return arrows,
+    and a schematic showing that the rows are laid out after each other in one line."""
+    page_w, page_h = PAPERS[paper]
+    n = rows * cols
+    top = page_h / 2 - MARGIN
+    g = FACIT_ROW_GAP
+    sc = page_w / PAPERS["a4"][0]  # scale header and schematic with the paper
+    fw = min((page_w - 2 * MARGIN - 1.2) / cols,
+             (page_h - 2 * MARGIN - FACIT_HEADER * sc - (rows - 1) * g) / rows)
+    fw = round(fw, 2)
+    tint = lambda r: ROW_TINTS[r % len(ROW_TINTS)]
+    out = [rf"\setlength{{\cellw}}{{{fw}cm}}",
+           r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)},"
+           r" ret/.style={-latex, black!60, line width=1.5pt, dash pattern=on 4pt off 3pt, rounded corners=3mm}]",
+           rf"\node[font=\Huge\bfseries, anchor=north] at (0,{top}) {{Facit}};",
+           rf"\node[font=\large, anchor=north] at (0,{top - 1.1 * sc:.3f}) "
+           rf"{{\textcolor{{team}}{{\bfseries Lag {color_name}}} (version {version})}};"]
+
+    # Schematic: grid -> one long line, same row tints
+    mw, lw = 0.32 * sc, min(0.32 * sc, 11.5 * sc / n)
+    total = cols * mw + 1.6 * sc + n * lw
+    x0, yc = -total / 2, top - 3.3 * sc
+    grid_h = rows * (mw + 0.06)
+    for r in range(rows):
+        for c in range(cols):
+            y = yc + grid_h / 2 - (r + 1) * (mw + 0.06)
+            out.append(rf"\draw[fill={tint(r)}, draw=gray] ({x0 + c * mw:.3f},{y:.3f}) rectangle ++({mw:.3f},{mw:.3f});")
+    xa = x0 + cols * mw
+    out.append(rf"\draw[-latex, very thick] ({xa + 0.25 * sc:.3f},{yc:.3f}) -- ({xa + 1.35 * sc:.3f},{yc:.3f});")
+    xl = xa + 1.6 * sc
+    bh = 0.4 * sc
+    for k in range(n):
+        out.append(rf"\draw[fill={tint(k // cols)}, draw=gray] ({xl + k * lw:.3f},{yc - bh / 2:.3f}) rectangle ++({lw:.3f},{bh:.3f});")
+    out.append(rf"\node[font=\scriptsize, below] at ({xl + lw / 2:.3f},{yc - bh / 2:.3f}) {{1}};")
+    out.append(rf"\node[font=\scriptsize, below] at ({xl + (n - 0.5) * lw:.3f},{yc - bh / 2:.3f}) {{{n}}};")
+    out.append(rf"\node[font=\small, below] at ({xl + n * lw / 2:.3f},{yc - bh / 2 - 0.35:.3f}) "
+               r"{Lägg korten i en lång rad: rad 1, sedan rad 2, \ldots};")
+
+    # Grid with row gaps and return arrows
+    grid_top = top - FACIT_HEADER * sc
+    xL, xR = -cols * fw / 2, cols * fw / 2
+    row_y = lambda r: grid_top - r * (fw + g) - fw  # south edge of row r
+    inset = frame_inset * fw
+    for k in range(n):
+        r, c = divmod(k, cols)
+        out.append(rf"\begin{{scope}}[shift={{({xL + c * fw:.3f},{row_y(r):.3f})}}]")
+        out.append(rf"\draw[thick, fill={tint(r)}] (0,0) rectangle ({fw},{fw});")
+        out.append(rf"\draw[team, line width=0.05\cellw, rounded corners=0.1\cellw, fill=white] "
+                   f"({inset:.3f},{inset:.3f}) rectangle ({fw - inset:.3f},{fw - inset:.3f});")
+        out.append(rf"\node at ({fw / 2},{fw / 2}) {{{symbols[k]}}};")
+        out.append(rf"\node[anchor=north west, font=\scriptsize, gray] at (0,{fw}) {{{k + 1}}};")
+        out.append(r"\end{scope}")
+    ym = lambda r: row_y(r) + fw / 2
+    out.append(rf"\draw[-latex, line width=1.5pt, black!60] ({xL - 0.6:.3f},{ym(0):.3f}) -- ({xL - 0.05:.3f},{ym(0):.3f});")
+    for r in range(rows - 1):
+        yg = row_y(r) - g / 2
+        out.append(rf"\draw[ret] ({xR + 0.05:.3f},{ym(r):.3f}) -- ({xR + 0.45:.3f},{ym(r):.3f}) -- "
+                   rf"({xR + 0.45:.3f},{yg:.3f}) -- ({xL - 0.45:.3f},{yg:.3f}) -- "
+                   rf"({xL - 0.45:.3f},{ym(r + 1):.3f}) -- ({xL - 0.05:.3f},{ym(r + 1):.3f});")
+    out.append(r"\end{tikzpicture}")
+    return out
 
 
 def main():
@@ -168,7 +220,7 @@ def main():
     if n > len(pool):
         parser.error(f"{args.cols}x{args.rows} needs {n} symbols, '{args.set}' has {len(pool)}")
     page_w, page_h = PAPERS[args.paper]
-    max_w, max_h = page_w - 2 * MARGIN, page_h - 2 * MARGIN - FACIT_TITLE
+    max_w, max_h = page_w - 2 * MARGIN, page_h - 2 * MARGIN
     w = args.width or round(min(max_w / args.cols, max_h / (args.rows * args.aspect)), 1)
     h = round(w * args.aspect, 2)
     if args.cols * w > max_w or args.rows * h > max_h:
