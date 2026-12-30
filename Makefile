@@ -33,6 +33,10 @@ png: docs
 	rm -f build/info_png/*.png
 	pdftoppm -png -scale-to-x 1920 -scale-to-y 1080 info.pdf build/info_png/mastarjakten
 
+# För telefonen: pptx (Google Presentationer) + jpg med datum i rätt ordning (Google Foto)
+phone: png
+	uv run --with python-pptx --with pillow slides_export.py
+
 calibrate-check:
 	python tokens.py --calibrate --paper $(PAPER) $(OFFSET)
 
@@ -40,4 +44,4 @@ clean:
 	latexmk -C $(addsuffix .tex,$(DOCS))
 	rm -rf build
 
-.PHONY: all docs tokens calibrate calibrate-check print-a4 png clean
+.PHONY: all docs tokens calibrate calibrate-check print-a4 png phone clean

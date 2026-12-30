@@ -65,7 +65,7 @@ Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasr
 - Klocka/timer för starterna var 30:e sekund
 
 **Övrigt**
-- TV + dator/HDMI för `info.pdf`, eller `make png` → `build/info_png/` (1920×1080) och casta bilderna från Google Foto
+- TV + dator/HDMI för `info.pdf`, eller `make phone` → `build/mastarjakten.pptx`: ladda upp till Google Drive, öppna i Google Presentationer och tryck Presentera → casta. (`build/info_jpg/` har bilderna med datum i rätt ordning för Google Foto.)
 - Pris till vinnarlaget (valfritt)
 
 ## Finalkort
