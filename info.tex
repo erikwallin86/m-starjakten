@@ -28,117 +28,7 @@
   {\Large Nyårsupplagan 2026}
 \end{frame}
 
-\begin{frame}{Så går det till}
-  \begin{itemize}
-    \item Välj \hl{själva} vilken utmaning ni gör
-    \item En utmaning: \hl{ett lag i taget}
-    \item Dra en \hl{knasregel} när ni börjar \emo{1f0cf}\\
-          {\small Det gäller tills ni klarat utmaningen. Bryter ni mot det börjar ni om.}
-    \item Klarat? Ni får \hl{5 token-kort} till finalen. Klara 5 av 7!
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Poäng}
-  \begin{itemize}
-    \item Klarade? Skriv lagnamnet på \hl{topplistan} \emo{1f4dd}
-    \item Först in får \hl{5 p}, sedan 4, 3, 2, 1
-    \item Taktik: välj utmaningar som inga andra hunnit göra!
-  \end{itemize}
-  \vspace{4mm}
-  \centering
-  \begin{tikzpicture}[box/.style={draw=gold, thick, minimum width=2cm, minimum height=1cm, font=\bfseries}]
-    \foreach \p [count=\i] in {5,4,3,2,1}
-      \node[box] at (\i*2.3,0) {\p\ p};
-  \end{tikzpicture}
-\end{frame}
-
-\begin{frame}{Knasregler}
-  \begin{columns}[T]
-    \column{0.5\textwidth}
-    Exempel:
-    \begin{itemize}
-      \item Vuxna får inte prata \emo{1f910}
-      \item Ni måste viska till varandra \emo{1f92b}
-      \item Tilltala varandra med efternamn \emo{1f3a9}
-    \end{itemize}
-    \column{0.45\textwidth}
-    \centering
-    \begin{tikzpicture}
-      \node[draw=gold, fill=gold!25, text=night, thick, minimum width=4.4cm, minimum height=3cm,
-            align=center, rounded corners] {\Large\bfseries Dubbel trubbel\\[2mm]\normalsize Dra två nya kort.\\Båda gäller!};
-    \end{tikzpicture}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Utmaningarna}
-  \begin{columns}[T]
-    \column{0.48\textwidth}
-    \begin{itemize}
-      \item \emo{1f4c4} Krypa genom A4
-      \item \emo{1f3b2} Länder + Tärning
-      \item \emo{1f3d1} Balansboll
-      \item \emo{1fab5} Stapla kubb
-    \end{itemize}
-    \column{0.48\textwidth}
-    \begin{itemize}
-      \item \emo{1f388} Ballongen i luften
-      \item \emo{1f9e3} Vänd filten
-      \item \emo{1f3af} Nerf-burkar
-    \end{itemize}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Finalen \emo{1f3c1}}
-  \footnotesize\setlength{\leftmargini}{1.2em}
-  \begin{tikzpicture}[fstep/.style={draw=gold, thick, rounded corners, align=center,
-                      minimum width=3.4cm, minimum height=1.7cm, text width=3.2cm},
-                      arr/.style={->, gold, very thick}, node distance=5mm and 7mm]
-    \node[fstep] (a) {\emo{1f3c3} Spring ner i källaren};
-    \node[fstep, right=of a] (b) {\emo{1f3be} Träffa hinken};
-    \node[fstep, right=of b] (c) {\emo{1f440} Titta på facit};
-    \node[fstep, below=of c] (d) {\emo{2b06} Gå upp};
-    \node[fstep, left=of d] (e) {\emo{1f5e3} ``Mitt bästa minne från 2026 är \ldots''};
-    \node[fstep, left=of e] (f) {\emo{1f9e9} Laget placerar korten};
-    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
-    \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
-  \end{tikzpicture}
-
-  \vspace{3mm}
-  En person i taget. Samma minne får inte sägas två gånger.
-  Vänd korten \hl{som en boksida} \vandkort[0.45]{white}\ sitter alla vågor ihop har ni vunnit!
-\end{frame}
-
-\begin{frame}{Försprång i finalen \emo{23f1}}
-  \begin{itemize}
-    \item Laget med flest poäng startar först
-    \item Övriga startar \hl{\sekPerPoang\ s senare per poäng} de ligger efter
-    \item Max \hl{\maxForsprang\ s}
-  \end{itemize}
-  \vspace{3mm}
-  \centering
-  \begin{tabular}{lcc}
-    \hline
-    Lag & Poäng & Startar \\ \hline
-    Raketerna & 18 & direkt \\
-    Smällarna & 15 & +15 s \\
-    Tomtebloss & 4 & +60 s (max) \\ \hline
-  \end{tabular}
-\end{frame}
-
-\begin{frame}{Kastlinjer}
-  \centering
-  Samma linjer för tennisbollen och nerf-pistolen\\[8mm]
-  \begin{tikzpicture}[x=1cm]
-    \draw[gold, ultra thick, ->] (0,0) -- (12.5,0);
-    \node[above] at (12.5,0.2) {\twemoji[height=1.2cm]{1f3af}};
-    \foreach \x/\l in {1.5/{12+ och vuxna}, 6/{8--11 år}, 10.5/{7 år och yngre}} {
-      \draw[white, line width=3pt] (\x,-0.4) -- (\x,0.4);
-      \node[below=4mm, align=center] at (\x,0) {\l};
-    }
-  \end{tikzpicture}
-\end{frame}
-
-\begin{frame}[plain]
+\begin{frame}[plain, label=oversikt]
   \centering
   \makebox[\textwidth][c]{\resizebox{15.3cm}{!}{\begin{tikzpicture}[x=1cm, y=1cm, font=\tiny,
       box/.style={draw=gold, thick, rounded corners, fill=night, align=center,
@@ -149,7 +39,8 @@
       room/.style={draw=white!70, thick, fill=white!8!night}]
 
     % ---------- Utmaningar ----------
-    \node[font=\normalsize\bfseries, text=gold] at (2.7,8.0) {Utmaningar};
+    \node[font=\normalsize\bfseries, text=gold] at (2.7,8.0) {1. Utmaningar};
+    \node[lbl] at (2.7,7.55) {samla poäng och token-kort};
     \node[box] (a) at (1.2,6.6) {\emo{1f0cf} Dra en\\knasregel};
     \node[box] (b) at (4.1,6.6) {\emo{1f914} Välj\\utmaning};
     \node[box] (c) at (4.1,4.8) {\emo{1f4aa} Försök!};
@@ -169,8 +60,9 @@
     \draw[white!40, dashed] (5.75,0.2) -- (5.75,8.4);
 
     % ---------- Finalen ----------
-    \node[font=\normalsize\bfseries, text=gold] at (10.5,8.2) {Finalen};
-    \node[lbl] at (10.5,7.75) {jaktstart: ledaren först, övriga \sekPerPoang\ s senare per poäng (max \maxForsprang\ s)};
+    \node[font=\normalsize\bfseries, text=gold] at (10.5,8.2) {2. Finalen};
+    \node[lbl] at (10.5,7.55) {flest poäng startar först};
+    \node[fill=gold, text=night, font=\tiny\bfseries, rounded corners, rotate=90] at (5.75,6.1) {poäng = försprång \textrightarrow};
     \draw[room] (6.0,4.2) rectangle (15.0,7.4);
     \draw[room] (6.0,0.2) rectangle (15.0,3.8);
     \node[anchor=north west, text=white!70] at (6.05,7.35) {Vardagsrummet};
@@ -214,5 +106,166 @@
     \node[lbl, anchor=north] at (10.45,4.95) {vänd som en boksida:\\hela vågor = vinst!};
   \end{tikzpicture}}}
 \end{frame}
+
+
+% ======================= Del 1 =======================
+\begin{frame}
+  \centering
+  {\large\textcolor{white!70}{Del 1}}\\[2mm]
+  {\Huge\bfseries\textcolor{gold}{Utmaningar}}\\[4mm]
+  samla poäng och token-kort
+\end{frame}
+
+\begin{frame}{Så går en utmaning till}
+  \begin{enumerate}
+    \item Dra en \hl{knasregel} \emo{1f92a}
+    \item Välj en ledig utmaning (ett lag i taget)
+    \item Försök tills ni klarar den \emo{1f4aa}\\
+          {\small Bryter ni mot knasregeln börjar ni om.}
+    \item Klarat! Ni får \hl{5 token-kort} \emo{1f381} och skriver upp er på \hl{topplistan} \emo{1f4dd}
+  \end{enumerate}
+  \vspace{2mm}
+  \small Klara 5 av de 7 utmaningarna, så har ni alla 25 kort till finalen.
+\end{frame}
+
+\begin{frame}{Utmaningarna}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item \emo{1f4c4} Krypa genom A4
+      \item \emo{1f3b2} Länder + Tärning
+      \item \emo{1f3d1} Balansboll
+      \item \emo{1fab5} Stapla kubb
+    \end{itemize}
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item \emo{1f388} Ballongen i luften
+      \item \emo{1f9e3} Vänd filten
+      \item \emo{1f3af} Nerf-burkar
+    \end{itemize}
+  \end{columns}
+  \vspace{4mm}
+  \centering\small Instruktionen ligger vid varje utmaning.
+\end{frame}
+
+\begin{frame}{Knasregler \emo{1f92a}}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    Gäller tills ni klarat utmaningen. Till exempel:
+    \begin{itemize}
+      \item Vuxna får inte prata \emo{1f910}
+      \item Ni måste viska till varandra \emo{1f92b}
+      \item Tilltala varandra med efternamn \emo{1f3a9}
+    \end{itemize}
+    \column{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \node[draw=gold, fill=gold!25, text=night, thick, minimum width=4.4cm, minimum height=3cm,
+            align=center, rounded corners] {\Large\bfseries Dubbel trubbel\\[2mm]\normalsize Dra två nya kort.\\Båda gäller!};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Poäng: topplistan}
+  \centering
+  Först att klara en utmaning får flest poäng\\[5mm]
+  \begin{tikzpicture}[box/.style={draw=gold, thick, minimum width=2cm, minimum height=1cm, font=\bfseries}]
+    \foreach \p [count=\i] in {5,4,3,2,1}
+      \node[box] at (\i*2.3,0) {\p\ p};
+    \node[below, text=white!70, font=\small] at (2.3,-0.6) {först};
+    \node[below, text=white!70, font=\small] at (11.5,-0.6) {femte};
+  \end{tikzpicture}\\[6mm]
+  \emo{1f914} Taktik: välj en utmaning som inga andra lag har klarat än!
+\end{frame}
+
+\begin{frame}{Kastlinjer}
+  \centering
+  Gäller nerf-burkarna och tennisbollen i finalen\\[8mm]
+  \begin{tikzpicture}[x=1cm]
+    \draw[gold, ultra thick, ->] (0,0) -- (12.5,0);
+    \node[above] at (12.5,0.2) {\twemoji[height=1.2cm]{1f3af}};
+    \foreach \x/\l in {1.5/{12+ och vuxna}, 6/{8--11 år}, 10.5/{7 år och yngre}} {
+      \draw[white, line width=3pt] (\x,-0.4) -- (\x,0.4);
+      \node[below=4mm, align=center] at (\x,0) {\l};
+    }
+  \end{tikzpicture}
+\end{frame}
+
+% ======================= Försprång =======================
+\begin{frame}{Försprång till finalen \emo{23f1}}
+  \begin{itemize}
+    \item Laget med flest poäng startar finalen först
+    \item Övriga startar \hl{\sekPerPoang\ s senare per poäng} de ligger efter, max \hl{\maxForsprang\ s}
+  \end{itemize}
+  \vspace{3mm}
+  \centering
+  \begin{tabular}{lcc}
+    \hline
+    Lag & Poäng & Startar \\ \hline
+    Raketerna & 18 & direkt \\
+    Smällarna & 15 & +15 s \\
+    Tomtebloss & 4 & +60 s (max) \\ \hline
+  \end{tabular}
+\end{frame}
+
+% ======================= Del 2 =======================
+\begin{frame}
+  \centering
+  {\large\textcolor{white!70}{Del 2}}\\[2mm]
+  {\Huge\bfseries\textcolor{gold}{Finalen}}\\[4mm]
+  lägg era 25 kort i rätt ordning
+\end{frame}
+
+\begin{frame}{Finalen \emo{1f3c1}}
+  \small
+  \begin{tikzpicture}[fstep/.style={draw=gold, thick, rounded corners, align=center,
+                      minimum width=3.4cm, minimum height=1.7cm, text width=3.2cm},
+                      arr/.style={->, gold, very thick}, node distance=5mm and 7mm]
+    \node[fstep] (a) {\emo{1f3c3} Spring ner i källaren};
+    \node[fstep, right=of a] (b) {\emo{1f3be} Träffa hinken från din linje};
+    \node[fstep, right=of b] (c) {\emo{1f440} Titta på facit};
+    \node[fstep, below=of c] (d) {\emo{2b06} Gå upp};
+    \node[fstep, left=of d] (e) {\emo{1f5e3} ``Mitt bästa minne från 2026 är \ldots''};
+    \node[fstep, left=of e] (f) {\emo{1f9e9} Laget placerar korten};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+    \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+  \end{tikzpicture}
+
+  \vspace{3mm}
+  En person i taget springer. Facit får inte tas med eller fotograferas.
+  Samma minne får inte sägas två gånger.
+\end{frame}
+
+\begin{frame}{Rätta med vågorna}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \centering
+    \hl{1. En lång rad}\\[3mm]
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \def\tints{{"yellow!60","cyan!45","magenta!40","green!45","orange!55"}}
+      \foreach \r in {0,...,4} {
+        \pgfmathsetmacro\t{\tints[\r]}
+        \foreach \c in {0,...,4}
+          \draw[fill=\t, draw=night] (\c*0.3,-\r*0.34) rectangle ++(0.28,0.3);
+        \foreach \c in {0,...,4}
+          \draw[fill=\t, draw=night] ({(\r*5+\c)*0.24},-2.6) rectangle ++(0.22,0.3);
+      }
+      \draw[-latex, gold, very thick] (0.75,-1.55) -- (0.75,-2.2);
+      \node[font=\tiny, text=white!80] at (0.1,-3.05) {1};
+      \node[font=\tiny, text=white!80] at (5.9,-3.05) {25};
+    \end{tikzpicture}\\[2mm]
+    \small Rad 1, sedan rad 2, \ldots
+    \column{0.44\textwidth}
+    \centering
+    \hl{2. Vänd som en boksida}\\[3mm]
+    \vandkort[1.1]{white}\\[3mm]
+    \small Kring långsidan, inte upp och ner
+  \end{columns}
+  \vspace{4mm}
+  \centering
+  \small Hela vågor = \hl{vinst!} \emo{1f3c6}\quad Fel? Vänd tillbaka och fortsätt.
+\end{frame}
+
+\againframe{oversikt}
 
 \end{document}
