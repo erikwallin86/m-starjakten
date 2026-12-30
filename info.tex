@@ -3,7 +3,7 @@
 \usepackage[sfdefault]{roboto}
 \usepackage{twemojis}
 \usepackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning, shapes.geometric}
 \input{settings}
 
 \definecolor{night}{HTML}{0B1D3A}
@@ -32,9 +32,9 @@
   \begin{itemize}
     \item Välj \hl{själva} vilken utmaning ni gör
     \item En utmaning: \hl{ett lag i taget}
-    \item Dra ett \hl{begränsningskort} när ni börjar \emo{1f0cf}\\
+    \item Dra en \hl{knasregel} när ni börjar \emo{1f0cf}\\
           {\small Det gäller tills ni klarat utmaningen. Bryter ni mot det börjar ni om.}
-    \item Ni behöver inte göra alla utmaningar
+    \item Klarat? Ni får \hl{5 token-kort} till finalen. Klara 5 av 7!
     \item Utmaningarna pågår till kl.\ \hl{\slutTid}
   \end{itemize}
 \end{frame}
@@ -53,7 +53,7 @@
   \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Begränsningar}
+\begin{frame}{Knasregler}
   \begin{columns}[T]
     \column{0.5\textwidth}
     Exempel:
@@ -139,36 +139,82 @@
   \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Sammanfattning}
-  \footnotesize\setlength{\leftmargini}{1.2em}
-  \begin{columns}[T]
-    \column{0.31\textwidth}
-    \hl{\emo{1f3c3} Utmaningar}\\[1mm]
-    \begin{itemize}\setlength{\itemsep}{0pt}
-      \item Välj själva, ett lag per utmaning
-      \item Dra ett begränsningskort först. Bryter ni mot det: börja om
-      \item \hl{Dubbel trubbel}: dra två nya kort
-      \item Pågår till kl.\ \slutTid
-    \end{itemize}
-    \column{0.31\textwidth}
-    \hl{\emo{1f4dd} Poäng och försprång}\\[1mm]
-    \begin{itemize}\setlength{\itemsep}{0pt}
-      \item Skriv lagnamnet på topplistan
-      \item Först in: 5 p, sedan 4, 3, 2, 1
-      \item Ledaren startar finalen först, övriga \sekPerPoang\ s senare per poäng (max \maxForsprang\ s)
-    \end{itemize}
-    \column{0.31\textwidth}
-    \hl{\emo{1f3c1} Finalen}\\[1mm]
-    \begin{enumerate}\setlength{\itemsep}{0pt}
-      \item Källaren: träffa hinken från din linje
-      \item Titta på facit
-      \item Upp: ``Mitt bästa minne från 2026 är \ldots''
-      \item Laget placerar korten
-      \item Vänd åt sidan: hela vågor = vinst!
-    \end{enumerate}
-  \end{columns}
+\begin{frame}[plain]
   \centering
-  Kastlinjer: \hl{${\le}7$ år} närmast, \hl{8--11 år} i mitten, \hl{12+ och vuxna} längst bort
+  \makebox[\textwidth][c]{\resizebox{15.3cm}{!}{\begin{tikzpicture}[x=1cm, y=1cm, font=\tiny,
+      box/.style={draw=gold, thick, rounded corners, fill=night, align=center,
+                  text width=1.9cm, minimum height=0.8cm},
+      arr/.style={-latex, gold, very thick},
+      lbl/.style={text=white!85, align=center},
+      num/.style={circle, fill=gold, text=night, font=\tiny\bfseries, inner sep=1pt},
+      room/.style={draw=white!70, thick, fill=white!8!night}]
+
+    % ---------- Utmaningar ----------
+    \node[font=\normalsize\bfseries, text=gold] at (2.7,8.2) {Utmaningar};
+    \node[lbl] at (2.7,7.75) {till kl.\ \slutTid};
+    \node[box] (a) at (1.2,6.6) {\emo{1f0cf} Dra en\\knasregel};
+    \node[box] (b) at (4.1,6.6) {\emo{1f914} Välj\\utmaning};
+    \node[box] (c) at (4.1,4.8) {\emo{1f4aa} Försök!};
+    \node[box, diamond, aspect=2.2, text width=0.9cm, inner sep=0.5pt, rounded corners=0pt] (d) at (4.1,3.1) {Klarat?};
+    \node[box, text width=2.1cm] (e) at (1.2,3.1) {\emo{1f381} 5 token-kort\\\emo{1f4dd} skriv upp er\\på topplistan};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+    \draw[arr] (c) -- (d);
+    \draw[arr] (d.east) -- ++(0.45,0) |- (c.east);
+    \node[lbl] at (5.35,4.0) {nej};
+    \draw[arr] (d) -- node[above, lbl] {ja} (e);
+    \draw[arr] (e) -- node[right, lbl] {nästa\\utmaning} (a);
+    \node[lbl] at (2.7,1.5) {Topplistan: 5, 4, 3, 2, 1 p i tur och ordning\\[1mm]
+                             \hl{Dubbel trubbel}: dra två nya kort\\[1mm]
+                             Klara 5 av 7 utmaningar = alla 25 kort};
+
+    \draw[white!40, dashed] (5.75,0.2) -- (5.75,8.4);
+
+    % ---------- Finalen ----------
+    \node[font=\normalsize\bfseries, text=gold] at (10.5,8.2) {Finalen};
+    \node[lbl] at (10.5,7.75) {jaktstart: ledaren först, övriga \sekPerPoang\ s senare per poäng (max \maxForsprang\ s)};
+    \draw[room] (6.0,4.2) rectangle (15.0,7.4);
+    \draw[room] (6.0,0.2) rectangle (15.0,3.8);
+    \node[anchor=north west, text=white!70] at (6.05,7.35) {Vardagsrummet};
+    \node[anchor=north west, text=white!70] at (6.05,3.75) {Källaren};
+    \foreach \k in {0,...,7}
+      \draw[white!70, thick] (12.6+\k*0.3,4.2-\k*0.45) -- ++(0.3,0) -- ++(0,-0.45);
+    \node[text=white!70, rotate=-56] at (13.25,2.2) {trappan};
+
+    % 1: run down
+    \draw[arr, dashed] (13.1,4.1) -- (14.5,2.3);
+    \node[num] at (14.15,3.55) {1};
+    % 2: hit the bucket
+    \node at (6.7,0.95) {\twemoji[height=0.6cm]{1faa3}};
+    \foreach \x/\l in {8.2/{${\le}7$ år}, 9.2/{8--11 år}, 10.2/{12+}} {
+      \draw[white, very thick] (\x,0.7) -- (\x,1.3);
+      \node[below, lbl] at (\x,0.7) {\l};
+    }
+    \node at (10.8,1.15) {\twemoji[height=0.35cm]{1f3be}};
+    \draw[arr, densely dotted] (10.6,1.45) to[bend right=30] node[num] {2} (7.0,1.35);
+    % 3: facit
+    \node[draw=white, fill=white, text=night, font=\tiny\bfseries, minimum width=0.8cm, minimum height=0.95cm]
+      at (6.7,2.75) {FACIT};
+    \node[num] at (7.4,3.1) {3};
+    \node[lbl, anchor=west] at (7.6,2.8) {titta, men ta inte med};
+    % 4: memory at the door
+    \node[num] at (12.3,4.6) {4};
+    \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=2.1cm,
+          anchor=south] at (12.5,5.0) {``Mitt bästa minne från 2026 är \ldots''};
+    % 5: place the cards
+    \foreach \i in {0,...,4} \foreach \j in {0,1}
+      \draw[fill=white] (6.9+\i*0.36,5.05+\j*0.45) rectangle ++(0.3,0.38);
+    \node[num] at (6.45,5.45) {5};
+    \node[lbl, anchor=north] at (7.75,4.95) {laget lägger korten};
+    % 6: flip and check
+    \node[num] at (9.4,5.45) {6};
+    \begin{scope}[shift={(9.7,5.05)}]
+      \draw[white] (0,0) rectangle (1.5,0.83);
+      \draw[gold, thick, domain=0:1.5, samples=40] plot (\x, {0.42+0.28*sin(\x*360/0.75)});
+      \draw[cyan, thick, domain=0:1.5, samples=40] plot (\x, {0.42+0.28*sin(\x*360/1.1+60)});
+    \end{scope}
+    \node[lbl, anchor=north] at (10.45,4.95) {vänd åt sidan:\\hela vågor = vinst!};
+  \end{tikzpicture}}}
 \end{frame}
 
 \end{document}
