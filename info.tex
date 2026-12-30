@@ -95,15 +95,15 @@
     % 4: memory at the door
     \node[num] at (12.5,4.5) {4};
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=1.9cm,
-          anchor=south] at (11.45,4.75) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
+          anchor=south] at (11.15,4.75) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
     % 5: place the cards, then repeat 1-5
-    \begin{scope}[shift={(6.6,5.5)}]
+    \begin{scope}[shift={(6.6,5.85)}]
       \renewcommand{\kortW}{0.3}\renewcommand{\kortH}{0.39}
       \kortrad{framkort}{1f37e,1f382,1f52e,1f941,1f389,2b50,1f36c}
     \end{scope}
-    \node[num] at (6.35,5.69) {5};
-    \node[lbl, anchor=north] at (7.85,5.4) {laget lägger korten i en rad};
-    \node[lbl, anchor=north, text=gold] at (7.85,5.0) {\emo{1f501} 1--5 igen, tills\\alla kort ligger};
+    \node[num] at (6.35,6.04) {5};
+    \node[lbl, anchor=north] at (7.85,5.75) {laget lägger korten i en rad};
+    \node[lbl, anchor=north, text=gold] at (7.85,5.3) {\emo{1f501} 1--5 igen, tills\\alla kort ligger};
     % 6: when all cards are placed: flip and check
     \draw[white!60, dashed, rounded corners] (12.75,4.7) rectangle (14.9,6.95);
     \node[lbl, anchor=north, font=\fontsize{5}{6}\selectfont\bfseries] at (13.82,6.9) {när alla kort ligger:};
