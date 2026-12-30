@@ -3,18 +3,38 @@
 | Fil | Innehåll |
 |---|---|
 | `info.tex` | Beamer-presentation (16:9) att visa på TV:n |
-| `utmaningar.tex` | Alla utmaningar (namn, emoji, platser, instruktion) på ett ställe |
+| `utmaningar.tex` | Alla utmaningar (namn, ikon, instruktion) på ett ställe |
 | `uppgifter.tex` | En A4-sida per utmaning + finalen, för utskrift |
 | `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
 | `start.tex` | Stor grön START-knapp, läggs vid knasregel-högen |
-| `knasregler.tex` | Knasregel-kort i pokerformat: sida 1 framsidor, sida 2 baksidor (dubbelsidigt) |
+| `knasregler.tex` | Knasregel-kort i pokerformat: två ark, fram- och baksidor (dubbelsidigt) |
 | `settings.tex` | Gemensamma inställningar: sekunder mellan lagen vid finalstart, antal kubbar |
 | `tokens.py` | Finalkort + facit till finalen |
 
-Kompilera dokumenten:
+Bygg allt (dokument + finalkort på A3 för lag 1–5):
 ```
-latexmk -pdf info.tex uppgifter.tex topplista.tex knasregler.tex start.tex
+make              # make PAPER=a4 för finalkort på A4
 ```
+
+## Att skriva ut
+
+Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
+
+| Vad | Fil | Sidor | Papper | Utskrift | Var |
+|---|---|---|---|---|---|
+| Testsida för dubbelsidigt | `build/duplex_test_a3.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
+| Finalkort, ett ark per lag | `build/tokens_newyear_5x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 25 kort/lag |
+| Facit, ett per lag | samma filer | 3 | A3 eller A4 (anpassa) | enkelsidigt, färg | källaren |
+| Knasregler | `knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
+| START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
+| Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
+| Instruktioner, en per utmaning | `info.pdf` | 15–21 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
+| Finalens instruktion | `uppgifter.pdf` | 8 | A4 | enkelsidigt | vid finalbordet |
+| TV-presentation | `info.pdf` | 1–14 | – | visas på TV:n | – |
+
+`uppgifter.pdf` sida 1–7 är samma utmaningsinstruktioner som `info.pdf` 15–21, i stående A4-format. Välj den variant du vill.
+
+Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasregler) och 10 A4 enkelsidigt.
 
 ## Finalkort
 ```
@@ -36,7 +56,7 @@ Vid självrättningen vänds korten kring långsidan (som en boksida), inte upp 
 ## Dubbelsidig utskrift: justera baksidan
 Skrivare lägger ofta baksidan någon millimeter fel. Mät först:
 ```
-python tokens.py --calibrate                # build/duplex_test_a4.pdf (--paper a3 för A3)
+make calibrate                              # build/duplex_test_a3.pdf (python tokens.py --calibrate för A4)
 ```
 Skriv ut testsidan dubbelsidigt, håll den mot ljuset med sida 2 mot dig och läs av var de röda kryssen hamnar på linjalerna (mm).
 Använd värdena när du genererar korten:
