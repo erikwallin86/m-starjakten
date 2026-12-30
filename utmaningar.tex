@@ -1,0 +1,24 @@
+% Alla utmaningar på ett ställe. Används av info.tex (en bild per utmaning)
+% och uppgifter.tex (en A4-sida per utmaning).
+% \utmaningslista{\macro} anropar \macro{namn}{emoji}{platser}{instruktion} för varje utmaning.
+% Platser = hur många lag som kan göra utmaningen samtidigt.
+\newcommand{\utmaningslista}[1]{%
+  #1{Krypa genom A4}{1f4c4}{2}{Klipp ett hål i A4-papperet med saxen.
+     Hela laget ska sedan krypa igenom hålet.
+     Går papperet sönder börjar ni om med ett nytt.}%
+  #1{Länder + Tärning}{1f3b2}{2}{Säg ett nytt land som ingen har sagt, och slå med två tärningar.
+     Ni klarar utmaningen när ni slår två 6:or.
+     Den som är yngre än 8 år får säga ett djur i stället.}%
+  #1{Balansboll}{1f3d1}{1}{Balansera en innebandyboll ovanpå en disk och gå igenom hinderbanan.
+     Faller bollen börjar man om vid det senaste hindret.}%
+  #1{Stapla kubb}{1fab5}{1}{Stapla \antalKubb\ kubbar stående ovanpå varandra.}%
+  #1{Ballongen i luften}{1f388}{1}{Håll två ballonger i luften i 30 sekunder.
+     Ingen får röra samma ballong två gånger i rad.
+     Nuddar en ballong golvet börjar ni om.}%
+  #1{Vänd filten}{1f9e3}{1}{Hela laget ställer sig på filten.
+     Vänd filten upp och ner utan att någon nuddar golvet.
+     Nuddar någon golvet börjar ni om.}%
+  #1{Nerf-burkar}{1f3af}{1}{Ställ upp 5 burkar. Ni har 5 skott och turas om: en person per skott,
+     från sin ålderslinje. Ligger minst 3 burkar ner efter 5 skott har ni klarat det.
+     Annars ställer ni upp burkarna och försöker igen.}%
+}

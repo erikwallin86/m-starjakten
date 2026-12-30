@@ -3,18 +3,19 @@
 | Fil | Innehåll |
 |---|---|
 | `info.tex` | Beamer-presentation (16:9) att visa på TV:n |
-| `uppgifter.tex` | En sida per utmaning + finalen |
+| `utmaningar.tex` | Alla utmaningar (namn, emoji, platser, instruktion) på ett ställe |
+| `uppgifter.tex` | En A4-sida per utmaning + finalen, för utskrift |
 | `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
 | `knasregler.tex` | Knasregel-kort i pokerformat: sida 1 framsidor, sida 2 baksidor (dubbelsidigt) |
 | `settings.tex` | Gemensamma inställningar: sekunder per poäng, max försprång |
-| `tokens.py` | Token-kort + facit till finalen |
+| `tokens.py` | Finalkort + facit till finalen |
 
 Kompilera dokumenten:
 ```
 latexmk -pdf info.tex uppgifter.tex topplista.tex knasregler.tex
 ```
 
-## Token-kort
+## Finalkort
 ```
 python tokens.py                    # 5x5 nyårssymboler på A4, lag 1-5
 python tokens.py --paper a3         # samma på A3 (för laminering)

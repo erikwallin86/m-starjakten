@@ -17,3 +17,6 @@
       \draw[red!80!black, domain=0:0.9, samples=25] plot (\x, {0.6+0.25*sin(\x*360/1.1+90)});
     \end{scope}
   \end{tikzpicture}}
+
+\newcommand{\antalKubb}{X}        % antal kubbar i "Stapla kubb"
+\newcommand{\platser}[1]{\ifnum#1=1 1 lag i taget\else #1 lag samtidigt\fi}

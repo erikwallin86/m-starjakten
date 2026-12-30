@@ -3,8 +3,10 @@
 \usepackage[sfdefault]{roboto}
 \usepackage{twemojis}
 \usepackage{tikz}
+\usepackage{multicol}
 \usetikzlibrary{positioning, shapes.geometric}
 \input{settings}
+\input{utmaningar}
 
 \definecolor{night}{HTML}{0B1D3A}
 \definecolor{gold}{HTML}{F2C14E}
@@ -30,7 +32,7 @@
 
 \begin{frame}[plain, label=oversikt]
   \centering
-  \makebox[\textwidth][c]{\resizebox{15.3cm}{!}{\begin{tikzpicture}[x=1cm, y=1cm, font=\tiny,
+  \makebox[\textwidth][c]{\resizebox{!}{8.5cm}{\begin{tikzpicture}[x=1cm, y=1cm, font=\tiny,
       box/.style={draw=gold, thick, rounded corners, fill=night, align=center,
                   text width=1.9cm, minimum height=0.8cm},
       arr/.style={-latex, gold, very thick},
@@ -40,29 +42,30 @@
 
     % ---------- Utmaningar ----------
     \node[font=\normalsize\bfseries, text=gold] at (2.7,8.0) {1. Utmaningar};
-    \node[lbl] at (2.7,7.55) {samla poäng och token-kort};
-    \node[box] (a) at (1.2,6.6) {\emo{1f0cf} Dra en\\knasregel};
-    \node[box] (b) at (4.1,6.6) {\emo{1f914} Välj\\utmaning};
-    \node[box] (c) at (4.1,4.8) {\emo{1f4aa} Försök!};
-    \node[box, diamond, aspect=2.2, text width=0.9cm, inner sep=0.5pt, rounded corners=0pt] (d) at (4.1,3.1) {Klarat?};
-    \node[box, text width=2.1cm] (e) at (1.2,3.1) {\emo{1f381} 5 token-kort\\\emo{1f4dd} skriv upp er\\på topplistan};
+    \node[lbl] at (2.7,7.55) {samla poäng och finalkort};
+    \node[box] (a) at (1.0,6.6) {\emo{1f0cf} Dra en\\knasregel};
+    \node[box] (b) at (3.7,6.6) {\emo{1f914} Välj\\utmaning};
+    \node[box] (c) at (3.7,4.8) {\emo{1f4aa} Försök!};
+    \node[box, diamond, aspect=2.2, text width=0.9cm, inner sep=0.5pt, rounded corners=0pt] (d) at (3.7,3.1) {Klarat?};
+    \node[box, text width=2.1cm] (e) at (1.0,3.1) {\emo{1f381} 5 finalkort\\\emo{1f4dd} skriv upp er\\på topplistan};
     \draw[arr] (a) -- (b);
     \draw[arr] (b) -- (c);
     \draw[arr] (c) -- (d);
-    \draw[arr] (d.east) -- ++(0.45,0) |- (c.east);
-    \node[lbl] at (5.35,4.0) {nej};
+    \draw[arr] (d.east) to[out=0, in=0, looseness=1.3] node[lbl, fill=night, inner sep=1pt] {nej} (c.east);
+    \draw[arr, dashed] (c.west) -- node[below left=-1mm, lbl] {avbryt} (a.south east);
     \draw[arr] (d) -- node[above, lbl] {ja} (e);
-    \draw[arr] (e) -- node[right, lbl] {nästa\\utmaning} (a);
+    \draw[arr] (e) -- node[left, lbl] {nästa} (a);
     \node[lbl] at (2.7,1.5) {Topplistan: 5, 4, 3, 2, 1 p i tur och ordning\\[1mm]
                              \hl{Dubbel trubbel}: dra två nya kort\\[1mm]
-                             Klara 5 av 7 utmaningar = alla 25 kort};
+                             Klara 5 av 7 utmaningar = alla 25 finalkort};
 
-    \draw[white!40, dashed] (5.75,0.2) -- (5.75,8.4);
+    \draw[white!40, dashed] (5.75,0.6) -- (5.75,8.4);
+    \node[fill=gold, text=night, font=\scriptsize\bfseries, rounded corners, inner sep=3pt] at (7.5,-0.3)
+      {Poäng från utmaningarna = försprång i finalen \textrightarrow};
 
     % ---------- Finalen ----------
     \node[font=\normalsize\bfseries, text=gold] at (10.5,8.2) {2. Finalen};
     \node[lbl] at (10.5,7.55) {flest poäng startar först};
-    \node[fill=gold, text=night, font=\tiny\bfseries, rounded corners, rotate=90] at (5.75,6.1) {poäng = försprång \textrightarrow};
     \draw[room] (6.0,4.2) rectangle (15.0,7.4);
     \draw[room] (6.0,0.2) rectangle (15.0,3.8);
     \node[anchor=north west, text=white!70] at (6.05,7.35) {Vardagsrummet};
@@ -90,7 +93,7 @@
     % 4: memory at the door
     \node[num] at (12.3,4.6) {4};
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=2.1cm,
-          anchor=south] at (12.5,5.0) {``Mitt bästa minne från 2026 är \ldots''};
+          anchor=south] at (12.5,5.0) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
     % 5: place the cards
     \foreach \i in {0,...,4} \foreach \j in {0,1}
       \draw[fill=white] (6.9+\i*0.36,5.05+\j*0.45) rectangle ++(0.3,0.38);
@@ -113,39 +116,32 @@
   \centering
   {\large\textcolor{white!70}{Del 1}}\\[2mm]
   {\Huge\bfseries\textcolor{gold}{Utmaningar}}\\[4mm]
-  samla poäng och token-kort
+  samla poäng och finalkort
 \end{frame}
 
 \begin{frame}{Så går en utmaning till}
+  \small
   \begin{enumerate}
     \item Dra en \hl{knasregel} \emo{1f92a}
-    \item Välj en ledig utmaning (ett lag i taget)
+    \item Välj en utmaning med \hl{ledig plats}
     \item Försök tills ni klarar den \emo{1f4aa}\\
-          {\small Bryter ni mot knasregeln börjar ni om.}
-    \item Klarat! Ni får \hl{5 token-kort} \emo{1f381} och skriver upp er på \hl{topplistan} \emo{1f4dd}
+          Bryter ni mot knasregeln börjar ni om.
+    \item Klarat! Ni får \hl{5 finalkort} \emo{1f381} och skriver upp er på \hl{topplistan} \emo{1f4dd}
   \end{enumerate}
   \vspace{2mm}
-  \small Klara 5 av de 7 utmaningarna, så har ni alla 25 kort till finalen.
+  \emo{1f6aa} Går det inte? Ni får \hl{avbryta}, dra en ny knasregel och välja igen.\\[2mm]
+  \emo{1f3c1} Klara 5 av de 7 utmaningarna, så har ni alla 25 finalkort.
 \end{frame}
 
+\newcommand{\listutmaning}[4]{\item \emo{#2} #1}
 \begin{frame}{Utmaningarna}
-  \begin{columns}[T]
-    \column{0.48\textwidth}
+  \begin{multicols}{2}
     \begin{itemize}
-      \item \emo{1f4c4} Krypa genom A4
-      \item \emo{1f3b2} Länder + Tärning
-      \item \emo{1f3d1} Balansboll
-      \item \emo{1fab5} Stapla kubb
+      \utmaningslista{\listutmaning}
     \end{itemize}
-    \column{0.48\textwidth}
-    \begin{itemize}
-      \item \emo{1f388} Ballongen i luften
-      \item \emo{1f9e3} Vänd filten
-      \item \emo{1f3af} Nerf-burkar
-    \end{itemize}
-  \end{columns}
-  \vspace{4mm}
-  \centering\small Instruktionen ligger vid varje utmaning.
+  \end{multicols}
+  \vspace{2mm}
+  \centering\small Varje utmaning tar några minuter. Instruktionen ligger vid utmaningen.
 \end{frame}
 
 \begin{frame}{Knasregler \emo{1f92a}}
@@ -220,12 +216,12 @@
   \small
   \begin{tikzpicture}[fstep/.style={draw=gold, thick, rounded corners, align=center,
                       minimum width=3.4cm, minimum height=1.7cm, text width=3.2cm},
-                      arr/.style={->, gold, very thick}, node distance=5mm and 7mm]
+                      arr/.style={->, gold, very thick}, node distance=5mm and 7mm, font=\footnotesize]
     \node[fstep] (a) {\emo{1f3c3} Spring ner i källaren};
     \node[fstep, right=of a] (b) {\emo{1f3be} Träffa hinken från din linje};
     \node[fstep, right=of b] (c) {\emo{1f440} Titta på facit};
     \node[fstep, below=of c] (d) {\emo{2b06} Gå upp};
-    \node[fstep, left=of d] (e) {\emo{1f5e3} ``Mitt bästa minne från 2026 är \ldots''};
+    \node[fstep, left=of d] (e) {\emo{1f5e3} ``Mitt bästa minne från 2026 är \ldots''\\{\scriptsize (behöver inte vara sant)}};
     \node[fstep, left=of e] (f) {\emo{1f9e9} Laget placerar korten};
     \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
     \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
@@ -266,6 +262,53 @@
   \small Hela vågor = \hl{vinst!} \emo{1f3c6}\quad Fel? Vänd tillbaka och fortsätt.
 \end{frame}
 
+
+% Exempel med riktiga vågor (samma våglängder som tokens.py)
+\newcommand{\kortW}{1.25}
+\newcommand{\kortH}{1.62}
+\newcommand{\vagkort}[1]{% #1 = position i facit (0, 1, 2, ...)
+  \draw[fill=white, draw=gray] (0,0) rectangle (\kortW,\kortH);
+  \foreach \col/\wl in {1F77B4/3.4, FF7F0E/4.6, 2CA02C/5.8, D62728/7.4, 9467BD/8.2} {
+    \definecolor{wc}{HTML}{\col}
+    \draw[wc, line width=1pt] plot[domain=0:1, samples=40, variable=\t]
+      ({\t*\kortW}, {\kortH*(0.5+0.38*sin(39.478*(#1+\t)/\wl r))});
+  }}
+\newcommand{\framkort}[1]{%
+  \draw[fill=white, draw=gray] (0,0) rectangle (\kortW,\kortH);
+  \draw[red!80!black, line width=1.2pt, rounded corners=1.5mm] (0.09,0.09) rectangle (\kortW-0.09,\kortH-0.09);
+  \node at (\kortW/2,\kortH/2) {\twemoji[height=0.75cm]{#1}};}
+% \exempelrad{y}{label}{emoji1,emoji2,emoji3}{k1,k2,k3}
+\newcommand{\exempelrad}[4]{%
+  \node[anchor=east, font=\bfseries] at (-0.2,{#1+\kortH/2}) {#2};
+  \foreach \e [count=\i from 0] in {#3}
+    \begin{scope}[shift={({\i*(\kortW+0.06)},#1)}] \framkort{\e} \end{scope}
+  \draw[-latex, gold, very thick] ({3*\kortW+0.4},{#1+\kortH/2}) -- ++(1.1,0);
+  \foreach \k [count=\i from 0] in {#4}
+    \begin{scope}[shift={({3*\kortW+1.8+\i*(\kortW+0.06)},#1)}] \vagkort{\k} \end{scope}}
+
+\begin{frame}{Rätta med vågorna: exempel}
+  \centering
+  \footnotesize Facit: \twemoji[height=1em]{1f37e} \twemoji[height=1em]{1f382} \twemoji[height=1em]{1f52e}\ \ldots\\[3mm]
+  \begin{tikzpicture}
+    \exempelrad{2.3}{Rätt \emo{2705}}{1f37e,1f382,1f52e}{0,1,2}
+    \exempelrad{0}{Fel \emo{274c}}{1f37e,1f52e,1f382}{0,2,1}
+    \node[font=\scriptsize, text=white!80] at ({3*\kortW+0.95},{2.3+\kortH/2+0.3}) {vänd};
+    \foreach \i in {1,2}
+      \draw[red, very thick] ({3*\kortW+1.8+\i*(\kortW+0.06)-0.03},{\kortH/2}) circle (0.32);
+    \node[font=\scriptsize, text=white!80, anchor=north west] at ({3*\kortW+1.8},-0.05) {vågorna hoppar vid skarvarna};
+    \node[font=\scriptsize, text=white!80, anchor=north west] at ({3*\kortW+1.8},2.25) {vågorna sitter ihop};
+  \end{tikzpicture}
+\end{frame}
+
 \againframe{oversikt}
+
+% ======================= Instruktioner (en per utmaning, för utskrift) =======================
+\newcommand{\utmaningsslide}[4]{%
+  \begin{frame}{\emo{#2} #1}
+    \large #4
+    \vfill
+    \small\textcolor{white!70}{Platser: \platser{#3}\quad·\quad Dra en knasregel innan ni börjar\\Klarat? Ni får 5 finalkort och skriver upp er på topplistan}
+  \end{frame}}
+\utmaningslista{\utmaningsslide}
 
 \end{document}
