@@ -210,9 +210,12 @@ def facit_tex(symbols, rows, cols, version, color_name, frame_inset, paper):
 
 
 def compile_tex(tex):
+    """Compile to pdf; keep only the pdf (aux, log and the generated tex are removed)."""
     for _ in range(2):  # twice for remember picture
         subprocess.run(["pdflatex", "-interaction=nonstopmode", tex.name],
                        cwd=tex.parent, check=True, stdout=subprocess.DEVNULL)
+    for ext in (".aux", ".log", ".tex"):
+        tex.with_suffix(ext).unlink(missing_ok=True)
 
 
 def calibration_tex(paper, offset=(0, 0)):

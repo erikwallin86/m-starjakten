@@ -11,9 +11,13 @@
 | `settings.tex` | Gemensamma inställningar: sekunder mellan lagen vid finalstart, antal kubbar |
 | `tokens.py` | Finalkort + facit till finalen |
 
-Bygg allt (dokument + finalkort på A3 för lag 1–5):
+Bygg allt med `make` (dokument + finalkort i alla storlekar). Allt hamnar i `build/`:
 ```
-make              # make PAPER=a4 för finalkort på A4
+build/dokument/    info, uppgifter, topplista, knasregler, start
+build/finalkort/   a4/, a3/, a4_poker/, a3_poker/ (finalkort + facit per lag)
+build/testsida/    testsidor för dubbelsidig utskrift
+build/tv/          png/, jpg/, mastarjakten.pptx (make png / make phone)
+build/utskrift_a4_x-2.5_y-3/   allt korrigerat för den lokala A4-skrivaren (make print-a4)
 ```
 
 ## Att skriva ut
@@ -22,19 +26,19 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 
 | Vad | Fil | Sidor | Papper | Utskrift | Var |
 |---|---|---|---|---|---|
-| Testsida för dubbelsidigt | `build/duplex_test_a3.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
-| Finalkort, ett ark per lag | `build/tokens_newyear_5x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 25 kort/lag |
+| Testsida för dubbelsidigt | `build/testsida/duplex_test_a3.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
+| Finalkort, ett ark per lag | `build/finalkort/a3/tokens_newyear_5x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 25 kort/lag |
 | Facit, ett per lag | samma filer | 3 | A3 eller A4 (anpassa) | enkelsidigt, färg | källaren |
-| *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/tokens_newyear_5x5_a4_poker_v00N.pdf` (`make tokens-poker`) | 1–6 (3 ark), facit 7 | A4 | dubbelsidigt, färg | som ovan |
-| *Alternativ:* samma på A3 | `build/tokens_newyear_5x5_a3_poker_v00N.pdf` | 1–4 (2 ark), facit 5 | A3 | dubbelsidigt, färg | som ovan |
-| Knasregler | `knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
-| START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
-| Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
-| Instruktioner, en per utmaning | `info.pdf` | 15–21 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
-| Finalens instruktion | `uppgifter.pdf` | 8 | A4 | enkelsidigt | vid finalbordet |
-| TV-presentation | `info.pdf` | 1–14 | – | visas på TV:n | – |
+| *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/finalkort/a4_poker/…_v00N.pdf` (`make tokens-poker`) | 1–6 (3 ark), facit 7 | A4 | dubbelsidigt, färg | som ovan |
+| *Alternativ:* samma på A3 | `build/finalkort/a3_poker/…_v00N.pdf` | 1–4 (2 ark), facit 5 | A3 | dubbelsidigt, färg | som ovan |
+| Knasregler | `build/dokument/knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
+| START-knapp | `build/dokument/start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
+| Topplista | `build/dokument/topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
+| Instruktioner, en per utmaning | `build/dokument/info.pdf` | 16–22 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
+| Finalens instruktion | `build/dokument/uppgifter.pdf` | 8 | A4 | enkelsidigt | vid finalbordet |
+| TV-presentation | `build/dokument/info.pdf` (eller `build/tv/`) | 1–15 | – | visas på TV:n | – |
 
-`uppgifter.pdf` sida 1–7 är samma utmaningsinstruktioner som `info.pdf` 15–21, i stående A4-format. Välj den variant du vill.
+`uppgifter.pdf` sida 1–7 är samma utmaningsinstruktioner som `info.pdf` 16–22, i stående A4-format. Välj den variant du vill.
 
 Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasregler) och 10 A4 enkelsidigt.
 
@@ -67,7 +71,7 @@ Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasr
 - Klocka/timer för starterna var 30:e sekund
 
 **Övrigt**
-- TV + dator/HDMI för `info.pdf`, eller `make phone` → `build/mastarjakten.pptx`: ladda upp till Google Drive, öppna i Google Presentationer och tryck Presentera → casta. (`build/info_jpg/` har bilderna med datum i rätt ordning för Google Foto.)
+- TV + dator/HDMI för `info.pdf`, eller `make phone` → `build/tv/mastarjakten.pptx`: ladda upp till Google Drive, öppna i Google Presentationer och tryck Presentera → casta. (`build/tv/jpg/` har bilderna med datum i rätt ordning för Google Foto.)
 - Pris till vinnarlaget (valfritt)
 
 ## Finalkort
@@ -82,7 +86,7 @@ Varje lag har en egen färg (ram runt symbolerna och på facit): 1 röd, 2 blå,
 `--cols`, `--rows`, `--aspect` (höjd/bredd) och `--width` ändrar grid och kortformat.
 `--poker` ger kort i pokerformat (6,3×8,8 cm) uppdelade på flera ark: 3×3 per A4 (3 ark/lag), 4×4 per A3 (2 ark/lag). En rad med 25 kort blir då ca 1,6 m.
 
-Resultatet hamnar i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf`:
+Med `python tokens.py` hamnar resultatet i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf` (eller `--outdir`); `make` lägger dem i `build/finalkort/<papper>/`:
 1. vågsida, 2. symbolsida, 3. facit.
 
 Skriv ut sida 1–2 dubbelsidigt (vänd längs långsidan) i 100 % skala, och facit separat.
@@ -91,7 +95,7 @@ Vid självrättningen vänds korten kring långsidan (som en boksida), inte upp 
 ## Dubbelsidig utskrift: justera baksidan
 Skrivare lägger ofta baksidan någon millimeter fel. Mät först:
 ```
-make calibrate                              # build/duplex_test_a3.pdf (python tokens.py --calibrate för A4)
+make calibrate PAPER=a4                     # build/testsida/duplex_test_a4.pdf
 ```
 Skriv ut testsidan dubbelsidigt, håll den mot ljuset med sida 2 mot dig och läs av var de röda kryssen hamnar på linjalerna (mm).
 Använd värdena när du genererar korten:
@@ -106,4 +110,4 @@ python tokens.py --calibrate --offset-x -2.5 --offset-y -3
 Med `make` sätts värdena med `OFFSET_X`/`OFFSET_Y` (`make tokens OFFSET_X=0 OFFSET_Y=0`, `make calibrate-check`).
 Förskjutningen gäller en viss skrivare och pappersstorlek. Mät om för A3.
 
-`make print-a4` lägger korrigerade A4-filer (finalkort lag 1–5 i båda storlekarna, kontrolltestsida, knasregler) i `build/a4_x<OFFSET_X>_y<OFFSET_Y>/`.
+`make print-a4` lägger korrigerade A4-filer (finalkort lag 1–5 i båda storlekarna, kontrolltestsida, knasregler) i `build/utskrift_a4_x<OFFSET_X>_y<OFFSET_Y>/`.
