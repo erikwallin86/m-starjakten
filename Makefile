@@ -34,8 +34,10 @@ png: docs
 	pdftoppm -png -scale-to-x 1920 -scale-to-y 1080 info.pdf build/info_png/mastarjakten
 
 # För telefonen: pptx (Google Presentationer) + jpg med datum i rätt ordning (Google Foto)
+# pptx: samma som ~/bin/pdf_to_google.sh (pdf2pptx kräver python 3.10)
 phone: png
-	uv run --with python-pptx --with pillow slides_export.py
+	cd build && uvx --python 3.10 pdf2pptx ../info.pdf --output mastarjakten.pptx
+	uv run --with pillow dated_jpgs.py
 
 calibrate-check:
 	python tokens.py --calibrate --paper $(PAPER) $(OFFSET)
