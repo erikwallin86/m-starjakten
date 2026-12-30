@@ -5,8 +5,8 @@
 | `info.tex` | Beamer-presentation (16:9) att visa på TV:n |
 | `uppgifter.tex` | En sida per utmaning + finalen |
 | `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
-| `knasregler.tex` | Knasregel-kort att klippa ut |
-| `settings.tex` | Gemensamma inställningar: sekunder per poäng, max försprång, tider |
+| `knasregler.tex` | Knasregel-kort i pokerformat: sida 1 framsidor, sida 2 baksidor (dubbelsidigt) |
+| `settings.tex` | Gemensamma inställningar: sekunder per poäng, max försprång |
 | `tokens.py` | Token-kort + facit till finalen |
 
 Kompilera dokumenten:
@@ -16,10 +16,15 @@ latexmk -pdf info.tex uppgifter.tex topplista.tex knasregler.tex
 
 ## Token-kort
 ```
-python tokens.py --list                                   # symbol-set: newyear (default), smileys, animals, letters, shapes
-python tokens.py --paper a3 --version 1 2 3 4               # 5x5 är default; --cols/--rows/--aspect finns
+python tokens.py                    # 5x5 nyårssymboler på A4, lag 1-5
+python tokens.py --paper a3         # samma på A3 (för laminering)
+python tokens.py --version 2        # bara lag 2
+python tokens.py --list             # symbol-set: newyear, smileys, animals, letters, shapes
 ```
 En version per lag. Versionen är också slumpfrö, så samma version ger samma kort.
+Varje lag har en egen färg (ram runt symbolerna och på facit): 1 röd, 2 blå, 3 grön, 4 orange, 5 lila.
+`--cols`, `--rows`, `--aspect` (höjd/bredd) och `--width` ändrar grid och kortformat.
+
 Resultatet hamnar i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf`:
 1. vågsida, 2. symbolsida, 3. facit.
 

@@ -5,13 +5,14 @@ waves on the back. Placed in the right order (as given by the facit, read
 row-wise) and flipped sideways, the waves line up across all cards.
 
 Output per version (one version per team): build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf
+Each team has its own color: a frame around every symbol, and on the facit.
   page 1: wave side (with cut lines and version number)
   page 2: symbol side, mirrored for long-edge duplex printing
   page 3: facit
 
 Examples:
-  python tokens.py                                  # 5x5 newyear on A4, version 1
-  python tokens.py --paper a3 --version 1 2 3 4     # one per team, A3 for laminating
+  python tokens.py                                  # 5x5 newyear on A4, teams 1-5
+  python tokens.py --paper a3 --version 2           # only team 2, A3 for laminating
   python tokens.py --list                           # show available symbol sets
 """
 import argparse
@@ -48,6 +49,10 @@ WAVE_COLORS = ["1F77B4", "FF7F0E", "2CA02C", "D62728", "9467BD"]
 WAVELENGTHS = [2 * wl for wl in [1.7, 2.3, 2.9, 3.7, 4.1]]
 POINTS_PER_CARD = 60
 
+# Team colors, version 1, 2, ... (name shown on the facit)
+TEAM_COLORS = [("röd", "red!80!black"), ("blå", "blue!75!black"), ("grön", "green!50!black"),
+               ("orange", "orange!90!black"), ("lila", "violet!80!black")]
+
 PAPERS = {"a4": (21.0, 29.7), "a3": (29.7, 42.0)}  # [cm]
 MARGIN = 1.5  # [cm], keeps printers and duplex offset happy
 FACIT_TITLE = 2.5  # [cm] room for the facit heading
@@ -78,6 +83,10 @@ def cell_origin(row, col, rows, cols, w, h):
 
 
 def build_tex(symbols, rows, cols, w, h, version, paper):
+    color_name, color = TEAM_COLORS[(version - 1) % len(TEAM_COLORS)]
+    inset = 0.07 * w
+    frame = (rf"\draw[team, line width=0.05\cellw, rounded corners=0.1\cellw] "
+             f"({inset:.3f},{inset:.3f}) rectangle ({w - inset:.3f},{h - inset:.3f});")
     n = rows * cols
     out = [r"""\documentclass[PAPER]{article}
 \usepackage[T1]{fontenc}
@@ -90,8 +99,9 @@ def build_tex(symbols, rows, cols, w, h, version, paper):
 \newlength{\cellw}""".replace("PAPER", f"{paper}paper"),
            rf"\setlength{{\cellw}}{{{w}cm}}",
            r"""\newcommand{\symfont}{\fontsize{0.55\cellw}{0.55\cellw}\selectfont\bfseries}
-\tikzset{wave/.style={line width=0.04\cellw, line cap=round}}
-\begin{document}"""]
+\tikzset{wave/.style={line width=0.04\cellw, line cap=round}}""",
+           rf"\colorlet{{team}}{{{color}}}",
+           r"\begin{document}"]
 
     # Page 1: wave side. Card k sits at reading position k.
     out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
@@ -100,7 +110,7 @@ def build_tex(symbols, rows, cols, w, h, version, paper):
         out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, c, rows, cols, w, h)}}}]")
         out.extend(wave_paths(k, w, h))
         out.append(rf"\draw[gray, thin] (0,0) rectangle ({w},{h});")
-        out.append(rf"\node[anchor=south west, font=\tiny, gray] at (0,0) {{{version}}};")
+        out.append(rf"\node[anchor=south west, font=\tiny, team] at (0,0) {{{version}}};")
         out.append(r"\end{scope}")
     out.append(r"\end{tikzpicture}\newpage")
 
@@ -109,8 +119,9 @@ def build_tex(symbols, rows, cols, w, h, version, paper):
     for k in range(n):
         r, c = divmod(k, cols)
         out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, cols - 1 - c, rows, cols, w, h)}}}]")
+        out.append(frame)
         out.append(rf"\node at ({w / 2},{h / 2}) {{{symbols[k]}}};")
-        out.append(rf"\node[anchor=south east, font=\tiny, gray] at ({w},0) {{{version}}};")
+        out.append(rf"\node[anchor=south east, font=\tiny, team] at ({w},0) {{{version}}};")
         out.append(r"\end{scope}")
     out.append(r"\end{tikzpicture}\newpage")
 
@@ -119,11 +130,12 @@ def build_tex(symbols, rows, cols, w, h, version, paper):
     top = rows / 2 * h
     out.append(rf"\node[font=\Huge\bfseries, above] at (0,{top + 1.5}cm) {{Facit}};")
     out.append(rf"\node[font=\large, above] at (0,{top + 0.4}cm) "
-               rf"{{Version {version} -- läs radvis från vänster till höger}};")
+               rf"{{\textcolor{{team}}{{\bfseries Lag {color_name}}} (version {version}) -- läs radvis från vänster till höger}};")
     for k in range(n):
         r, c = divmod(k, cols)
         out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, c, rows, cols, w, h)}}}]")
         out.append(rf"\draw[thick] (0,0) rectangle ({w},{h});")
+        out.append(frame)
         out.append(rf"\node at ({w / 2},{h / 2}) {{{symbols[k]}}};")
         out.append(rf"\node[anchor=north west, font=\scriptsize, gray] at (0,{h}) {{{k + 1}}};")
         out.append(r"\end{scope}")
@@ -141,7 +153,7 @@ def main():
     parser.add_argument("--paper", default="a4", choices=PAPERS)
     parser.add_argument("--width", type=float, help="card width [cm] (default: fill the page)")
     parser.add_argument("--aspect", type=float, default=1.3, help="card height / width")
-    parser.add_argument("--version", type=int, nargs="+", default=[1],
+    parser.add_argument("--version", type=int, nargs="+", default=[1, 2, 3, 4, 5],
                         help="one version per team; also the random seed")
     parser.add_argument("--list", action="store_true", help="list symbol sets and exit")
     args = parser.parse_args()

@@ -1,45 +1,56 @@
-\documentclass[a4paper,12pt,landscape]{article}
-\usepackage[margin=1cm]{geometry}
+% Knasregel-kort: 3x3 kort i pokerformat (6,3 x 8,8 cm) på A4.
+% Sida 1: framsidor, sida 2: baksidor. Skriv ut dubbelsidigt (vänd längs långsidan).
+\documentclass[a4paper]{article}
 \usepackage[T1]{fontenc}
+\usepackage[margin=0pt]{geometry}
 \usepackage[sfdefault]{roboto}
 \usepackage{tikz}
+\usepackage{twemojis}
 \pagestyle{empty}
-\setlength{\parindent}{0pt}
 
-% One card; six per page (2 x 3), flows automatically
-\newcommand{\card}[2][gray!10]{%
-  \tikz\node[draw, thick, fill=#1, minimum width=13.5cm, minimum height=6.2cm,
-             text width=12cm, align=center, font={\Huge\hyphenpenalty=10000\relax}] {#2};%
-  \hspace{-0.4pt}\ignorespaces}
-\newcommand{\metacard}[2]{\card[yellow!30]{{\Huge\bfseries #1}\\[4mm]#2}}
+\definecolor{night}{HTML}{0B1D3A}
+\definecolor{gold}{HTML}{F2C14E}
+\newcommand{\cardw}{6.3}
+\newcommand{\cardh}{8.8}
+
+% Cards are placed by (column, row) in a 3x3 grid centered on the page
+
+% \card{col}{row}{emoji}{text}[fill]
+\newcommand{\card}[5][white]{%
+  \begin{scope}[xshift={(#2-1.5)*\cardw cm}, yshift={(0.5-#3)*\cardh cm}]
+    \draw[gray!50, thin] (0,0) rectangle (\cardw,\cardh);
+    \draw[gold, line width=2.5pt, rounded corners=4mm, fill=#1] (0.3,0.3) rectangle (\cardw-0.3,\cardh-0.3);
+    \node[font=\large\bfseries, text=night] at (\cardw/2,\cardh-0.9) {KNASREGEL};
+    \node at (\cardw/2,\cardh-2.4) {\twemoji[height=1.8cm]{#4}};
+    \node[text width=\cardw cm-1.4cm, align=center, font={\LARGE\bfseries\hyphenpenalty=10000\relax}, text=night]
+      at (\cardw/2,2.9) {#5};
+  \end{scope}}
+
+\newcommand{\back}[2]{%
+  \begin{scope}[xshift={(#1-1.5)*\cardw cm}, yshift={(0.5-#2)*\cardh cm}]
+    \fill[night] (0,0) rectangle (\cardw,\cardh);
+    \draw[gold, line width=2.5pt, rounded corners=4mm] (0.3,0.3) rectangle (\cardw-0.3,\cardh-0.3);
+    \node at (\cardw/2,\cardh/2+0.6) {\twemoji[height=2.6cm]{1f92a}};
+    \node[font=\Huge\bfseries, text=gold] at (\cardw/2,2.2) {Knasregel};
+    \node[font=\small, text=white] at (\cardw/2,1.2) {Mästarjakten};
+  \end{scope}}
 
 \begin{document}
-\centering
-
-\card{Ni måste viska till varandra}
-\card{Efter varje försök måste hela gruppen klappa händerna}
-\card{Bara en person i taget får tala}
-\card{Varje person får bara använda en av sina händer}
-\card{Man måste räcka upp handen innan man ställer en fråga}
-\card{Ni måste kalla varandra ``Ers majestät''}
-
-\card{Alla måste säga ``bra förslag'' när någon ger ett förslag}
-\card{Vuxna får inte prata}
-\card{Bara den yngsta får ge instruktioner}
-\card{Ni får inte säga ``ja'' eller ``nej''}
-\card{Ingen får visa tänderna}
-\card{Ni måste prata som pirater}
-
-\card{Ni måste prata med robotröst}
-\card{Varje mening måste börja med ``Gott nytt år''}
-\card{Ni måste hålla varandra i händerna hela tiden}
-\card{Ni får bara förflytta er som pingviner}
-\card{Allt ni säger måste sjungas}
-\card{En ny person måste utföra varje försök}
-
-\metacard{Dubbel trubbel}{Dra två nya kort.\\ Båda gäller!}
-\metacard{Dubbel trubbel}{Dra två nya kort.\\ Båda gäller!}
-
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+  \card{0}{0}{1f92b}{Ni måste viska till varandra}
+  \card{1}{0}{1f44f}{Efter varje försök måste hela gruppen klappa händerna}
+  \card{2}{0}{1f5e3}{Bara en person i taget får tala}
+  \card{0}{1}{270b}{Varje person får bara använda en av sina händer}
+  \card{1}{1}{1f64b}{Man måste räcka upp handen innan man ställer en fråga}
+  \card{2}{1}{1f3a9}{Man måste tilltala varandra med efternamn}
+  \card{0}{2}{1f44d}{Alla måste säga ``bra förslag'' när någon ger ett förslag}
+  \card{1}{2}{1f910}{Vuxna får inte prata}
+  \card[gold!35]{2}{2}{1f4a5}{Dubbel trubbel!\\[2mm]\Large Dra två nya kort. Båda gäller!}
+\end{tikzpicture}
+\newpage
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+  \foreach \c in {0,1,2} \foreach \r in {0,1,2} \back{\c}{\r};
+\end{tikzpicture}
 \end{document}
 
 % Fler idéer (ej använda):
@@ -47,3 +58,6 @@
 % Endast ja/nej-svar får användas
 % Den som pratar måste ha ögonkontakt med någon annan
 % Alla får bara prata i ord på högst tre bokstäver
+% Endast den yngsta får ge instruktioner
+% Alla instruktioner måste sjungas
+% Ni måste tala med robotröst
