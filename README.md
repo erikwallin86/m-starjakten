@@ -8,7 +8,7 @@
 | `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
 | `start.tex` | Stor grön START-knapp, läggs vid knasregel-högen |
 | `knasregler.tex` | Knasregel-kort i pokerformat: sida 1 framsidor, sida 2 baksidor (dubbelsidigt) |
-| `settings.tex` | Gemensamma inställningar: sekunder per poäng, max försprång |
+| `settings.tex` | Gemensamma inställningar: sekunder mellan lagen vid finalstart, antal kubbar |
 | `tokens.py` | Finalkort + facit till finalen |
 
 Kompilera dokumenten:

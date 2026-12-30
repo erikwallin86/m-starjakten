@@ -63,7 +63,7 @@
 
     \draw[white!40, dashed] (5.75,0.6) -- (5.75,8.4);
     \node[fill=gold, text=night, font=\scriptsize\bfseries, rounded corners, inner sep=3pt] at (7.5,-0.3)
-      {Poäng från utmaningarna = försprång i finalen \textrightarrow};
+      {Flest poäng startar finalen först, sedan nästa lag var \startGap:e sekund \textrightarrow};
 
     % ---------- Finalen ----------
     \node[font=\normalsize\bfseries, text=gold] at (10.5,8.2) {2. Finalen};
@@ -143,7 +143,7 @@
     \end{itemize}
   \end{multicols}
   \vspace{2mm}
-  \centering\small Varje utmaning tar några minuter. Instruktionen ligger vid utmaningen.
+  \centering\small Instruktionen ligger vid utmaningen.
 \end{frame}
 
 \begin{frame}{Knasregler \emo{1f92a}}
@@ -194,17 +194,19 @@
 % ======================= Försprång =======================
 \begin{frame}{Försprång till finalen \emo{23f1}}
   \begin{itemize}
-    \item Laget med flest poäng startar finalen först
-    \item Övriga startar \hl{\sekPerPoang\ s senare per poäng} de ligger efter, max \hl{\maxForsprang\ s}
+    \item Flest poäng startar finalen först
+    \item Sedan startar nästa lag \hl{var \startGap:e sekund} i poängordning
+    \item Lika poäng: samma starttid
   \end{itemize}
   \vspace{3mm}
   \centering
-  \begin{tabular}{lcc}
+  \begin{tabular}{clcc}
     \hline
-    Lag & Poäng & Startar \\ \hline
-    Raketerna & 18 & direkt \\
-    Smällarna & 15 & +15 s \\
-    Tomtebloss & 4 & +60 s (max) \\ \hline
+    & Lag & Poäng & Startar \\ \hline
+    1 & Raketerna & 18 & direkt \\
+    2 & Smällarna & 15 & +\startGap\ s \\
+    3 & Tomteblossen & 12 & +\the\numexpr2*\startGap\relax\ s \\
+    4 & Konfettin & 4 & +\the\numexpr3*\startGap\relax\ s \\ \hline
   \end{tabular}
 \end{frame}
 
