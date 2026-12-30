@@ -18,6 +18,15 @@ tokens:
 calibrate:
 	python tokens.py --calibrate --paper $(PAPER)
 
+# Allt korrigerat för den lokala A4-skrivaren i en egen mapp
+PRINTDIR = build/a4_x$(OFFSET_X)_y$(OFFSET_Y)
+print-a4:
+	python tokens.py --paper a4 $(OFFSET) --outdir $(PRINTDIR)
+	python tokens.py --calibrate --paper a4 $(OFFSET) --outdir $(PRINTDIR)
+	latexmk -pdf -interaction=nonstopmode -quiet knasregler.tex
+	cp knasregler.pdf $(PRINTDIR)/
+	rm -f $(PRINTDIR)/*.aux $(PRINTDIR)/*.log $(PRINTDIR)/*.tex
+
 calibrate-check:
 	python tokens.py --calibrate --paper $(PAPER) $(OFFSET)
 
@@ -25,4 +34,4 @@ clean:
 	latexmk -C $(addsuffix .tex,$(DOCS))
 	rm -rf build
 
-.PHONY: all docs tokens calibrate calibrate-check clean
+.PHONY: all docs tokens calibrate calibrate-check print-a4 clean

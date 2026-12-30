@@ -261,6 +261,7 @@ def main():
                         help="one version per team; also the random seed")
     parser.add_argument("--offset-x", type=float, default=0, help="shift symbol side right [mm]")
     parser.add_argument("--offset-y", type=float, default=0, help="shift symbol side up [mm]")
+    parser.add_argument("--outdir", default="build", help="output directory (default: build)")
     parser.add_argument("--calibrate", action="store_true", help="make a duplex test page and exit")
     parser.add_argument("--list", action="store_true", help="list symbol sets and exit")
     args = parser.parse_args()
@@ -270,8 +271,8 @@ def main():
             print(f"{name:8s} {len(syms)} symbols")
         return
 
-    build = Path("build")
-    build.mkdir(exist_ok=True)
+    build = Path(args.outdir)
+    build.mkdir(parents=True, exist_ok=True)
     if args.calibrate:
         offset = (args.offset_x, args.offset_y)
         suffix = "" if offset == (0, 0) else f"_x{args.offset_x:g}_y{args.offset_y:g}"

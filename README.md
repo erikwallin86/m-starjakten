@@ -70,3 +70,5 @@ python tokens.py --calibrate --offset-x -2.5 --offset-y -3
 ```
 Med `make` sätts värdena med `OFFSET_X`/`OFFSET_Y` (`make tokens OFFSET_X=0 OFFSET_Y=0`, `make calibrate-check`).
 Förskjutningen gäller en viss skrivare och pappersstorlek. Mät om för A3.
+
+`make print-a4` lägger korrigerade A4-filer (finalkort lag 1–5, kontrolltestsida, knasregler) i `build/a4_x<OFFSET_X>_y<OFFSET_Y>/`.
