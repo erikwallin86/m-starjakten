@@ -29,4 +29,4 @@ Resultatet hamnar i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf`:
 1. vågsida, 2. symbolsida, 3. facit.
 
 Skriv ut sida 1–2 dubbelsidigt (vänd längs långsidan) i 100 % skala, och facit separat.
-Korten ska vändas åt sidan (som en boksida) för att vågorna ska sitta ihop.
+Vid självrättningen vänds korten kring långsidan (som en boksida), inte upp och ner, annars sitter vågorna inte ihop.

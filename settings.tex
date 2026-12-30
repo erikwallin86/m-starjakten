@@ -1,3 +1,19 @@
 % Shared settings for uppgifter.tex, topplista.tex and info.tex
 \newcommand{\sekPerPoang}{5}      % seconds of head start per point
 \newcommand{\maxForsprang}{60}    % max head start [s]
+
+% Hur korten vänds vid självrättningen: kring långsidan, som en boksida.
+% \vandkort[scale]{text color}  (kräver tikz)
+\newcommand{\vandkort}[2][1]{%
+  \begin{tikzpicture}[scale=#1, transform shape, line width=0.8pt, baseline=(c.base)]
+    \draw[#2, fill=white] (0,0) rectangle (0.9,1.2);
+    \node[circle, fill=orange, inner sep=2.2pt] (c) at (0.45,0.6) {};
+    \draw[#2, dashed] (0.45,-0.25) -- (0.45,1.45);
+    \draw[#2, -latex] (0.05,1.33) arc[x radius=0.4, y radius=0.12, start angle=200, end angle=-20];
+    \draw[#2, -latex, thick] (1.15,0.6) -- (1.75,0.6);
+    \draw[#2, fill=white] (2.0,0) rectangle (2.9,1.2);
+    \begin{scope}[shift={(2.0,0)}]
+      \draw[blue!70!black, domain=0:0.9, samples=25] plot (\x, {0.6+0.3*sin(\x*360/0.7)});
+      \draw[red!80!black, domain=0:0.9, samples=25] plot (\x, {0.6+0.25*sin(\x*360/1.1+90)});
+    \end{scope}
+  \end{tikzpicture}}

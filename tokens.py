@@ -168,8 +168,8 @@ def facit_tex(symbols, rows, cols, version, color_name, frame_inset, paper):
         out.append(rf"\draw[fill={tint(k // cols)}, draw=gray] ({xl + k * lw:.3f},{yc - bh / 2:.3f}) rectangle ++({lw:.3f},{bh:.3f});")
     out.append(rf"\node[font=\scriptsize, below] at ({xl + lw / 2:.3f},{yc - bh / 2:.3f}) {{1}};")
     out.append(rf"\node[font=\scriptsize, below] at ({xl + (n - 0.5) * lw:.3f},{yc - bh / 2:.3f}) {{{n}}};")
-    out.append(rf"\node[font=\small, below] at ({xl + n * lw / 2:.3f},{yc - bh / 2 - 0.35:.3f}) "
-               r"{Lägg korten i en lång rad: rad 1, sedan rad 2, \ldots};")
+    out.append(rf"\node[font=\small, below, align=center] at ({xl + n * lw / 2:.3f},{yc - bh / 2 - 0.35:.3f}) "
+               r"{Lägg korten i en lång rad: rad 1, sedan rad 2, \ldots\\ Rätta: vänd korten kring långsidan, som en boksida};")
 
     # Grid with row gaps and return arrows
     grid_top = top - FACIT_HEADER * sc
