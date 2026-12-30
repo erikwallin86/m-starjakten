@@ -1,5 +1,5 @@
 % Knasregel-kort: 3x3 kort i pokerformat (6,3 x 8,8 cm) på A4.
-% Sida 1: framsidor, sida 2: baksidor. Skriv ut dubbelsidigt (vänd längs långsidan).
+% Två ark: sida 1/3 framsidor, sida 2/4 baksidor. Skriv ut dubbelsidigt (vänd längs långsidan).
 \documentclass[a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=0pt]{geometry}
@@ -39,7 +39,11 @@
     \node[font=\small, text=white] at (\cardw/2,1.2) {Mästarjakten};
   \end{scope}}
 
+% Tomt kort för en egen knasregel
+\newcommand{\egen}[2]{\card{#1}{#2}{270f}{\normalsize\mdseries Egen knasregel:\\[6mm]\rule{4.5cm}{0.4pt}\\[6mm]\rule{4.5cm}{0.4pt}}}
+
 \begin{document}
+% Ark 1
 \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
   \card{0}{0}{1f92b}{Ni måste viska till varandra}
   \card{1}{0}{1f44f}{Efter varje försök måste hela gruppen klappa händerna}
@@ -50,6 +54,19 @@
   \card{0}{2}{1f44d}{Alla måste säga ``bra förslag'' när någon ger ett förslag}
   \card{1}{2}{1f910}{Vuxna får inte prata}
   \card[gold!35]{2}{2}{1f4a5}{Dubbel trubbel!\\[2mm]\Large Dra två nya kort. Båda gäller!}
+\end{tikzpicture}
+\newpage
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
+  \foreach \c in {0,1,2} \foreach \r in {0,1,2} \back{\c}{\r};
+\end{tikzpicture}
+\newpage
+% Ark 2
+\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
+  \card{0}{0}{1f645}{Ni får inte nudda varandra}
+  \card{1}{0}{1f610}{Ni får inte skratta}
+  \card{2}{0}{1f964}{Ni får inte äta eller dricka}
+  \card[gold!35]{0}{1}{1f4a5}{Dubbel trubbel!\\[2mm]\Large Dra två nya kort. Båda gäller!}
+  \egen{1}{1} \egen{2}{1} \egen{0}{2} \egen{1}{2} \egen{2}{2}
 \end{tikzpicture}
 \newpage
 \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
