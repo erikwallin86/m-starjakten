@@ -27,6 +27,12 @@ print-a4:
 	cp knasregler.pdf $(PRINTDIR)/
 	rm -f $(PRINTDIR)/*.aux $(PRINTDIR)/*.log $(PRINTDIR)/*.tex
 
+# TV-bilder: info.pdf som PNG i 1920x1080 (för Google Foto/USB-sticka)
+png: docs
+	mkdir -p build/info_png
+	rm -f build/info_png/*.png
+	pdftoppm -png -scale-to-x 1920 -scale-to-y 1080 info.pdf build/info_png/mastarjakten
+
 calibrate-check:
 	python tokens.py --calibrate --paper $(PAPER) $(OFFSET)
 
@@ -34,4 +40,4 @@ clean:
 	latexmk -C $(addsuffix .tex,$(DOCS))
 	rm -rf build
 
-.PHONY: all docs tokens calibrate calibrate-check print-a4 clean
+.PHONY: all docs tokens calibrate calibrate-check print-a4 png clean

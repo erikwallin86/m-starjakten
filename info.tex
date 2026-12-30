@@ -53,7 +53,7 @@
     \draw[arr] (b) -- (c);
     \draw[arr] (c) -- (d);
     \draw[arr] (d.east) to[out=0, in=0, looseness=1.3] node[lbl, fill=night, inner sep=1pt] {nej} (c.east);
-    \draw[arr, dashed, red!70] (c.west) -- node[pos=0.35, above right=-0.5mm, lbl] {bröt regeln\\/ avbryt} (a.south east);
+    \draw[arr, dashed, red!70] (c.west) -- node[pos=0.6, right=0.5mm, lbl, font=\fontsize{5}{6}\selectfont, text=red!60] {bröt regeln\\eller avbryt} (a.south east);
     \draw[arr] (d) -- node[above, lbl] {ja} (e);
     \draw[arr] (e) -- node[left, lbl] {nästa} (a);
     \node[lbl] at (2.7,1.4) {\textcolor{red!60}{\bfseries Bröt knasregeln:} tillbaka till START,\\tryck och börja om\\[1mm]
