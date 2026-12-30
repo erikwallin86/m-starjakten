@@ -74,7 +74,7 @@
     \node[anchor=north west, text=white!70] at (6.05,3.75) {Källaren};
     \foreach \k in {0,...,7}
       \draw[white!70, thick] (12.6+\k*0.3,4.2-\k*0.45) -- ++(0.3,0) -- ++(0,-0.45);
-    \node[text=white!70, rotate=-56] at (13.25,2.2) {trappan};
+    \node[text=white!70] at (14.2,0.85) {trappan};
 
     % 1: run down
     \draw[arr, dashed] (13.1,4.1) -- (14.5,2.3);
@@ -144,7 +144,7 @@
     \node[lbl, anchor=west] at (7.6,2.6) {titta, men ta inte med};
     \node[lbl, anchor=north west, text=gold] at (7.6,3.72) {bara en per lag åt gången};
     % back up the stairs to 4
-    \draw[arr, dashed] (10.4,2.6) to[out=0, in=-100] (12.35,4.35);
+    \draw[arr, dashed, rounded corners=4mm] (10.4,2.6) -- (14.0,1.6) -- (12.55,3.75) -- (12.45,4.35);
     % 4: memory at the door
     \node[num] at (12.5,4.5) {4};
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=1.9cm,
