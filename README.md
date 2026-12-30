@@ -36,6 +36,38 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 
 Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasregler) och 10 A4 enkelsidigt.
 
+## Att plocka fram
+
+**Förberedelser**
+- Laminator + A3-fickor, sax eller skärmaskin (finalkort, knasregler)
+- 5 kuvert eller påsar, ett per lag, märkta med lagfärg (lagens 25 finalkort)
+- Tejp eller häftmassa, tuschpennor
+
+**START och topplistan**
+- Knasregel-korten i en hög + START-knappen
+- Topplistan på väggen + penna
+- Lagens kuvert med finalkort bredvid topplistan: klarat lag tar 5 kort ur sitt eget kuvert
+
+**Utmaningarna** (instruktionen tejpas upp vid varje)
+- Krypa genom A4: en bunt A4-papper (många försök) och 1–2 saxar
+- Länder + Tärning: 2 tärningar (gärna två par)
+- Balansboll: innebandyboll och en disk/frisbee; trappan mellan våningarna
+- Stapla kubb: 10 kubbar och ett plant golv
+- Ballongen i luften: ballonger (+ reserv) och en klocka/timer som inte är någons telefon (knasregel!)
+- Vänd filten: en filt som hela laget precis får plats på
+- Nerf-burkar: nerf-pistol + pilar, 5 tomma burkar, ett bord eller en pall att ställa dem på
+
+**Kastlinjer** (nerf och finalen): maskeringstejp för tre linjer, ≤7 år, 8–11 år, 12+ och vuxna
+
+**Finalen**
+- Källaren: hink, några tennisbollar, kastlinjer, de 5 facit uppsatta åtskilda (eller i plastfickor)
+- Vardagsrummet: en yta per lag för en rad med 25 kort (ca 1,3 m med A3-kort), finalens instruktion
+- Klocka/timer för starterna var 30:e sekund
+
+**Övrigt**
+- TV + dator/HDMI för `info.pdf`
+- Pris till vinnarlaget (valfritt)
+
 ## Finalkort
 ```
 python tokens.py                    # 5x5 nyårssymboler på A4, lag 1-5
