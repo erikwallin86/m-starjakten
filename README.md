@@ -25,6 +25,8 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 | Testsida för dubbelsidigt | `build/duplex_test_a3.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
 | Finalkort, ett ark per lag | `build/tokens_newyear_5x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 25 kort/lag |
 | Facit, ett per lag | samma filer | 3 | A3 eller A4 (anpassa) | enkelsidigt, färg | källaren |
+| *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/tokens_newyear_5x5_a4_poker_v00N.pdf` (`make tokens-poker`) | 1–6 (3 ark), facit 7 | A4 | dubbelsidigt, färg | som ovan |
+| *Alternativ:* samma på A3 | `build/tokens_newyear_5x5_a3_poker_v00N.pdf` | 1–4 (2 ark), facit 5 | A3 | dubbelsidigt, färg | som ovan |
 | Knasregler | `knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
 | START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
 | Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
@@ -78,6 +80,7 @@ python tokens.py --list             # symbol-set: newyear, smileys, animals, let
 En version per lag. Versionen är också slumpfrö, så samma version ger samma kort.
 Varje lag har en egen färg (ram runt symbolerna och på facit): 1 röd, 2 blå, 3 grön, 4 orange, 5 lila.
 `--cols`, `--rows`, `--aspect` (höjd/bredd) och `--width` ändrar grid och kortformat.
+`--poker` ger kort i pokerformat (6,3×8,8 cm) uppdelade på flera ark: 3×3 per A4 (3 ark/lag), 4×4 per A3 (2 ark/lag). En rad med 25 kort blir då ca 1,6 m.
 
 Resultatet hamnar i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf`:
 1. vågsida, 2. symbolsida, 3. facit.
@@ -103,4 +106,4 @@ python tokens.py --calibrate --offset-x -2.5 --offset-y -3
 Med `make` sätts värdena med `OFFSET_X`/`OFFSET_Y` (`make tokens OFFSET_X=0 OFFSET_Y=0`, `make calibrate-check`).
 Förskjutningen gäller en viss skrivare och pappersstorlek. Mät om för A3.
 
-`make print-a4` lägger korrigerade A4-filer (finalkort lag 1–5, kontrolltestsida, knasregler) i `build/a4_x<OFFSET_X>_y<OFFSET_Y>/`.
+`make print-a4` lägger korrigerade A4-filer (finalkort lag 1–5 i båda storlekarna, kontrolltestsida, knasregler) i `build/a4_x<OFFSET_X>_y<OFFSET_Y>/`.

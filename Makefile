@@ -15,6 +15,11 @@ docs:
 tokens:
 	python tokens.py --paper $(PAPER) $(OFFSET)
 
+# Finalkort i pokerformat (som knasreglerna), A4 och A3
+tokens-poker:
+	python tokens.py --poker --paper a4 $(OFFSET)
+	python tokens.py --poker --paper a3 $(OFFSET)
+
 calibrate:
 	python tokens.py --calibrate --paper $(PAPER)
 
@@ -22,6 +27,7 @@ calibrate:
 PRINTDIR = build/a4_x$(OFFSET_X)_y$(OFFSET_Y)
 print-a4:
 	python tokens.py --paper a4 $(OFFSET) --outdir $(PRINTDIR)
+	python tokens.py --poker --paper a4 $(OFFSET) --outdir $(PRINTDIR)
 	python tokens.py --calibrate --paper a4 $(OFFSET) --outdir $(PRINTDIR)
 	latexmk -pdf -interaction=nonstopmode -quiet knasregler.tex
 	cp knasregler.pdf $(PRINTDIR)/
@@ -46,4 +52,4 @@ clean:
 	latexmk -C $(addsuffix .tex,$(DOCS))
 	rm -rf build
 
-.PHONY: all docs tokens calibrate calibrate-check print-a4 png phone clean
+.PHONY: all docs tokens tokens-poker calibrate calibrate-check print-a4 png phone clean

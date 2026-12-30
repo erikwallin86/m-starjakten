@@ -13,6 +13,7 @@ Each team has its own color: a frame around every symbol, and on the facit.
 Examples:
   python tokens.py                                  # 5x5 newyear on A4, teams 1-5
   python tokens.py --paper a3 --version 2           # only team 2, A3 for laminating
+  python tokens.py --poker --paper a3               # poker-size cards (as knasregler), 2 A3 sheets/team
   python tokens.py --list                           # show available symbol sets
   python tokens.py --calibrate                      # duplex test page -> build/duplex_test_a4.pdf
   python tokens.py --offset-x 1.5 --offset-y -1     # shift the symbol side [mm], from the test page
@@ -58,6 +59,8 @@ TEAM_COLORS = [("röd", "red!80!black"), ("blå", "blue!75!black"), ("grön", "g
 
 PAPERS = {"a4": (21.0, 29.7), "a3": (29.7, 42.0)}  # [cm]
 MARGIN = 1.5  # [cm], keeps printers and duplex offset happy
+POKER = (6.3, 8.8)  # [cm] same size as the knasregel cards
+POKER_MARGIN = 1.0  # [cm] so that 3x3 fit on A4 and 4x4 on A3
 FACIT_HEADER = 5.0  # [cm] title + line schematic above the facit grid
 FACIT_ROW_GAP = 0.9  # [cm] room for the return arrows
 ROW_TINTS = ["yellow!35", "cyan!22", "magenta!15", "green!22", "orange!28", "blue!12", "red!12"]
@@ -87,7 +90,11 @@ def cell_origin(row, col, rows, cols, w, h):
     return f"({x:.3f}cm,{y:.3f}cm)"
 
 
-def build_tex(symbols, rows, cols, w, h, version, paper, offset=(0, 0)):
+def build_tex(symbols, rows, cols, w, h, version, paper, offset=(0, 0), sheet=None):
+    """rows x cols cards (facit grid); printed on sheets of sheet=(rows, cols) cards each
+    (default: all cards on one sheet), each sheet = wave page + mirrored symbol page."""
+    srows, scols = sheet or (rows, cols)
+    per_sheet = srows * scols
     color_name, color = TEAM_COLORS[(version - 1) % len(TEAM_COLORS)]
     inset = 0.07 * w
     frame = (rf"\draw[team, line width=0.05\cellw, rounded corners=0.1\cellw] "
@@ -108,29 +115,30 @@ def build_tex(symbols, rows, cols, w, h, version, paper, offset=(0, 0)):
            rf"\colorlet{{team}}{{{color}}}",
            r"\begin{document}"]
 
-    # Page 1: wave side. Card k sits at reading position k.
-    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
-    for k in range(n):
-        r, c = divmod(k, cols)
-        out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, c, rows, cols, w, h)}}}]")
-        out.extend(wave_paths(k, w, h))
-        out.append(rf"\draw[gray, thin] (0,0) rectangle ({w},{h});")
-        out.append(rf"\node[anchor=south west, font=\tiny, team] at (0,0) {{{version}}};")
-        out.append(r"\end{scope}")
-    out.append(r"\end{tikzpicture}\newpage")
-
-    # Page 2: symbol side, column-mirrored so it lands behind the right wave,
-    # shifted by the measured duplex offset
-    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, "
-               rf"xshift={offset[0]}mm, yshift={offset[1]}mm]")
-    for k in range(n):
-        r, c = divmod(k, cols)
-        out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, cols - 1 - c, rows, cols, w, h)}}}]")
-        out.append(frame)
-        out.append(rf"\node at ({w / 2},{h / 2}) {{{symbols[k]}}};")
-        out.append(rf"\node[anchor=south east, font=\tiny, team] at ({w},0) {{{version}}};")
-        out.append(r"\end{scope}")
-    out.append(r"\end{tikzpicture}\newpage")
+    for first in range(0, n, per_sheet):
+        cards = list(range(first, min(first + per_sheet, n)))
+        # Wave side: card k at position (k - first) on this sheet
+        out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
+        for k in cards:
+            r, c = divmod(k - first, scols)
+            out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, c, srows, scols, w, h)}}}]")
+            out.extend(wave_paths(k, w, h))
+            out.append(rf"\draw[gray, thin] (0,0) rectangle ({w},{h});")
+            out.append(rf"\node[anchor=south west, font=\tiny, team] at (0,0) {{{version}}};")
+            out.append(r"\end{scope}")
+        out.append(r"\end{tikzpicture}\newpage")
+        # Symbol side: column-mirrored so it lands behind the right wave,
+        # shifted by the measured duplex offset
+        out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, "
+                   rf"xshift={offset[0]}mm, yshift={offset[1]}mm]")
+        for k in cards:
+            r, c = divmod(k - first, scols)
+            out.append(rf"\begin{{scope}}[shift={{{cell_origin(r, scols - 1 - c, srows, scols, w, h)}}}]")
+            out.append(frame)
+            out.append(rf"\node at ({w / 2},{h / 2}) {{{symbols[k]}}};")
+            out.append(rf"\node[anchor=south east, font=\tiny, team] at ({w},0) {{{version}}};")
+            out.append(r"\end{scope}")
+        out.append(r"\end{tikzpicture}\newpage")
 
     # Page 3: facit, symbols in reading order
     out.extend(facit_tex(symbols, rows, cols, version, color_name, frame_inset=0.07, paper=paper))
@@ -257,6 +265,8 @@ def main():
     parser.add_argument("--paper", default="a4", choices=PAPERS)
     parser.add_argument("--width", type=float, help="card width [cm] (default: fill the page)")
     parser.add_argument("--aspect", type=float, default=1.3, help="card height / width")
+    parser.add_argument("--poker", action="store_true",
+                        help="poker-size cards (6.3x8.8 cm, as the knasregler), several sheets per team")
     parser.add_argument("--version", type=int, nargs="+", default=[1, 2, 3, 4, 5],
                         help="one version per team; also the random seed")
     parser.add_argument("--offset-x", type=float, default=0, help="shift symbol side right [mm]")
@@ -287,18 +297,24 @@ def main():
     if n > len(pool):
         parser.error(f"{args.cols}x{args.rows} needs {n} symbols, '{args.set}' has {len(pool)}")
     page_w, page_h = PAPERS[args.paper]
-    max_w, max_h = page_w - 2 * MARGIN, page_h - 2 * MARGIN
-    w = args.width or round(min(max_w / args.cols, max_h / (args.rows * args.aspect)), 1)
-    h = round(w * args.aspect, 2)
-    if args.cols * w > max_w or args.rows * h > max_h:
-        parser.error(f"{args.cols}x{args.rows} cards of {w}x{h} cm do not fit on {args.paper}")
+    sheet = None
+    if args.poker:
+        w, h = POKER
+        sheet = (int((page_h - 2 * POKER_MARGIN) // h), int((page_w - 2 * POKER_MARGIN) // w))
+    else:
+        max_w, max_h = page_w - 2 * MARGIN, page_h - 2 * MARGIN
+        w = args.width or round(min(max_w / args.cols, max_h / (args.rows * args.aspect)), 1)
+        h = round(w * args.aspect, 2)
+        if args.cols * w > max_w or args.rows * h > max_h:
+            parser.error(f"{args.cols}x{args.rows} cards of {w}x{h} cm do not fit on {args.paper}")
 
     for version in args.version:
         symbols = random.Random(version).sample(pool, n)
-        name = f"tokens_{args.set}_{args.cols}x{args.rows}_{args.paper}_v{version:03d}"
+        size = "_poker" if args.poker else ""
+        name = f"tokens_{args.set}_{args.cols}x{args.rows}_{args.paper}{size}_v{version:03d}"
         tex = build / f"{name}.tex"
         tex.write_text(build_tex(symbols, args.rows, args.cols, w, h, version, args.paper,
-                                 (args.offset_x, args.offset_y)), encoding="utf-8")
+                                 (args.offset_x, args.offset_y), sheet), encoding="utf-8")
         compile_tex(tex)
         print(f"{build / name}.pdf")
 
