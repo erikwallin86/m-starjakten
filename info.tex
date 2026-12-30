@@ -93,23 +93,26 @@
     \node[num] at (7.4,3.1) {3};
     \node[lbl, anchor=west] at (7.6,2.8) {titta, men ta inte med};
     % 4: memory at the door
-    \node[num] at (12.3,4.6) {4};
-    \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=2.1cm,
-          anchor=south] at (12.75,5.0) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
-    % 5: place the cards
-    \begin{scope}[shift={(6.65,5.2)}]
+    \node[num] at (12.25,4.55) {4};
+    \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=1.9cm,
+          anchor=south] at (10.75,4.75) {``Mitt bästa minne från 2026 är \ldots''\\[-0.5mm]{\fontsize{4}{5}\selectfont (behöver inte vara sant)}};
+    % 5: place the cards, then repeat 1-5
+    \begin{scope}[shift={(6.6,5.5)}]
       \renewcommand{\kortW}{0.3}\renewcommand{\kortH}{0.39}
       \kortrad{framkort}{1f37e,1f382,1f52e,1f941,1f389,2b50,1f36c}
     \end{scope}
-    \node[num] at (6.35,5.44) {5};
-    \node[lbl, anchor=north] at (7.9,5.1) {laget lägger\\korten i en rad};
-    % 6: flip and check
-    \node[num] at (9.4,5.45) {6};
-    \begin{scope}[shift={(9.65,5.1)}]
+    \node[num] at (6.35,5.69) {5};
+    \node[lbl, anchor=north] at (7.85,5.4) {laget lägger korten i en rad};
+    \node[lbl, anchor=north, text=gold] at (7.85,5.0) {\emo{1f501} 1--5 igen, tills alla kort ligger};
+    % 6: when all cards are placed: flip and check
+    \draw[white!60, dashed, rounded corners] (12.75,4.7) rectangle (14.9,6.95);
+    \node[lbl, anchor=north, font=\fontsize{5}{6}\selectfont\bfseries] at (13.82,6.9) {när alla kort ligger:};
+    \node[num] at (12.95,6.3) {6};
+    \begin{scope}[shift={(13.0,5.45)}]
       \renewcommand{\kortW}{0.5}\renewcommand{\kortH}{0.65}
       \kortrad{vagkort}{0,1,2}
     \end{scope}
-    \node[lbl, anchor=north] at (10.45,5.0) {vänd som en boksida:\\hela vågor = vinst!};
+    \node[lbl, anchor=north, font=\fontsize{5}{6}\selectfont] at (13.82,5.38) {vänd som en boksida:\\hela vågor = vinst!};
   \end{tikzpicture}}}
 \end{frame}
 
@@ -220,9 +223,9 @@
 \end{frame}
 
 \begin{frame}{Finalen \emo{1f3c1}}
-  \small
+  \small\centering
   \begin{tikzpicture}[fstep/.style={draw=gold, thick, rounded corners, align=center,
-                      minimum width=3.4cm, minimum height=1.7cm, text width=3.2cm},
+                      minimum width=3.2cm, minimum height=1.7cm, text width=3.0cm},
                       arr/.style={->, gold, very thick}, node distance=5mm and 7mm, font=\footnotesize]
     \node[fstep] (a) {\emo{1f3c3} Spring ner i källaren};
     \node[fstep, right=of a] (b) {\emo{1f3be} Träffa hinken från din linje};
@@ -232,11 +235,13 @@
     \node[fstep, left=of e] (f) {\emo{1f9e9} Laget placerar korten};
     \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
     \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+    \draw[arr, dashed] (f.west) to[out=180, in=180] node[left, text=white, align=right, font=\scriptsize] {igen, tills\\alla kort\\ligger} (a.west);
   \end{tikzpicture}
 
-  \vspace{3mm}
-  En person i taget springer. Facit får inte tas med eller fotograferas.
-  Samma minne får inte sägas två gånger.
+  \vspace{2mm}
+  Ni springer \hl{flera gånger}, en person i taget. Facit får inte tas med eller fotograferas.
+  Samma minne får inte sägas två gånger.\\[1mm]
+  När alla kort ligger: \hl{rätta med vågorna} \emo{1f30a}
 \end{frame}
 
 \begin{frame}{Rätta med vågorna}
