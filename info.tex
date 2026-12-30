@@ -142,6 +142,9 @@
     \node[inner sep=0] at (6.98,2.11) {\twemoji[height=0.09cm]{2b50}};
     \node[num] at (7.4,2.9) {3};
     \node[lbl, anchor=west] at (7.6,2.6) {titta, men ta inte med};
+    \node[lbl, anchor=north west, text=gold] at (7.6,3.72) {bara en per lag åt gången};
+    % back up the stairs to 4
+    \draw[arr, dashed] (10.4,2.6) to[out=0, in=-100] (12.35,4.35);
     % 4: memory at the door
     \node[num] at (12.5,4.5) {4};
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=1.9cm,
@@ -189,7 +192,7 @@
   \emo{1f3c1} Klara 5 av de 7 utmaningarna, så har ni alla 25 finalkort.
 \end{frame}
 
-\newcommand{\listutmaning}[3]{\item \emo{#2} #1}
+\newcommand{\listutmaning}[3]{\item \ikon{#2} #1}
 \begin{frame}{Utmaningarna}
   \begin{multicols}{2}
     \begin{itemize}
@@ -298,7 +301,7 @@
   \end{tikzpicture}
 
   \vspace{2mm}
-  Ni springer \hl{flera gånger}, en person i taget. Facit får inte tas med eller fotograferas.
+  Ni springer \hl{flera gånger}, men bara \hl{en per lag åt gången}. Facit får inte tas med eller fotograferas.
   Samma minne får inte sägas två gånger.\\[1mm]
   När alla kort ligger: \hl{rätta med vågorna} \emo{1f30a}
 \end{frame}
@@ -365,7 +368,7 @@
 
 % ======================= Instruktioner (en per utmaning, för utskrift) =======================
 \newcommand{\utmaningsslide}[3]{%
-  \begin{frame}{\emo{#2} #1}
+  \begin{frame}{\ikon{#2} #1}
     \large #3
   \end{frame}}
 \utmaningslista{\utmaningsslide}
