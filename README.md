@@ -11,12 +11,11 @@
 | `settings.tex` | Gemensamma inställningar: sekunder mellan lagen vid finalstart, antal kubbar |
 | `tokens.py` | Finalkort + facit till finalen |
 
-Bygg allt med `make` (dokument + finalkort i alla storlekar). Allt hamnar i `build/`:
+Bygg allt med `make` (dokument + finalkort i alla storlekar). Dokumenten hamnar som pdf i projektmappen, resten i `build/`:
 ```
-build/dokument/    info, uppgifter, topplista, knasregler, start
 build/finalkort/   a4/, a3/, a4_poker/, a3_poker/ (finalkort + facit per lag)
 build/testsida/    testsidor för dubbelsidig utskrift
-build/tv/          png/, jpg/, mastarjakten.pptx (make png / make phone)
+build/tv/          mastarjakten.pptx (make phone)
 build/utskrift_a4_x-2.5_y-3/   allt korrigerat för den lokala A4-skrivaren (make print-a4)
 ```
 
@@ -26,17 +25,17 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 
 | Vad | Fil | Sidor | Papper | Utskrift | Var |
 |---|---|---|---|---|---|
-| Testsida för dubbelsidigt | `build/testsida/duplex_test_a3.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
+| Testsida för dubbelsidigt | `build/testsida/duplex_test_a3.pdf` / `_a4.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
 | Finalkort, ett ark per lag | `build/finalkort/a3/tokens_newyear_5x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 25 kort/lag |
 | Facit, ett per lag | samma filer | 3 | A3 eller A4 (anpassa) | enkelsidigt, färg | källaren |
 | *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/finalkort/a4_poker/…_v00N.pdf` (`make tokens-poker`) | 1–6 (3 ark), facit 7 | A4 | dubbelsidigt, färg | som ovan |
 | *Alternativ:* samma på A3 | `build/finalkort/a3_poker/…_v00N.pdf` | 1–4 (2 ark), facit 5 | A3 | dubbelsidigt, färg | som ovan |
-| Knasregler | `build/dokument/knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
-| START-knapp | `build/dokument/start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
-| Topplista | `build/dokument/topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
-| Instruktioner, en per utmaning | `build/dokument/info.pdf` | 16–22 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
-| Finalens instruktion | `build/dokument/uppgifter.pdf` | 8 | A4 | enkelsidigt | vid finalbordet |
-| TV-presentation | `build/dokument/info.pdf` (eller `build/tv/`) | 1–15 | – | visas på TV:n | – |
+| Knasregler | `knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
+| START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
+| Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
+| Instruktioner, en per utmaning | `info.pdf` | 16–22 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
+| Finalens instruktion | `uppgifter.pdf` | 8 | A4 | enkelsidigt | vid finalbordet |
+| TV-presentation | `info.pdf` (eller `build/tv/mastarjakten.pptx`) | 1–15 | – | visas på TV:n | – |
 
 `uppgifter.pdf` sida 1–7 är samma utmaningsinstruktioner som `info.pdf` 16–22, i stående A4-format. Välj den variant du vill.
 
@@ -71,7 +70,7 @@ Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasr
 - Klocka/timer för starterna var 30:e sekund
 
 **Övrigt**
-- TV + dator/HDMI för `info.pdf`, eller `make phone` → `build/tv/mastarjakten.pptx`: ladda upp till Google Drive, öppna i Google Presentationer och tryck Presentera → casta. (`build/tv/jpg/` har bilderna med datum i rätt ordning för Google Foto.)
+- TV + dator/HDMI för `info.pdf`, eller `make phone` → `build/tv/mastarjakten.pptx`: ladda upp till Google Drive, öppna i Google Presentationer och tryck Presentera → casta.
 - Pris till vinnarlaget (valfritt)
 
 ## Finalkort
@@ -95,7 +94,7 @@ Vid självrättningen vänds korten kring långsidan (som en boksida), inte upp 
 ## Dubbelsidig utskrift: justera baksidan
 Skrivare lägger ofta baksidan någon millimeter fel. Mät först:
 ```
-make calibrate PAPER=a4                     # build/testsida/duplex_test_a4.pdf
+make calibrate                              # build/testsida/duplex_test_a4.pdf och _a3.pdf
 ```
 Skriv ut testsidan dubbelsidigt, håll den mot ljuset med sida 2 mot dig och läs av var de röda kryssen hamnar på linjalerna (mm).
 Använd värdena när du genererar korten:
