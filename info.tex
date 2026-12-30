@@ -371,6 +371,13 @@
   \begin{frame}{\ikon{#2} #1}
     \large #3
   \end{frame}}
+% Vit bakgrund: de här bilderna skrivs ut
+\begingroup
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=night}
+\setbeamercolor{frametitle}{fg=night}
+\usebeamercolor[fg]{normal text}
 \utmaningslista{\utmaningsslide}
+\endgroup
 
 \end{document}
