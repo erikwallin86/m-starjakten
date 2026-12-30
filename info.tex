@@ -203,6 +203,38 @@
   \centering\small Instruktionen ligger vid utmaningen.
 \end{frame}
 
+\begin{frame}[plain]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm,
+      room/.style={draw=white!70, thick, fill=white!8!night},
+      rname/.style={anchor=north west, text=white!70, font=\footnotesize},
+      item/.style={anchor=west, font=\footnotesize, text=white}]
+    % roof with title
+    \fill[white!8!night] (-0.4,6.3) -- (6.5,7.9) -- (13.4,6.3) -- cycle;
+    \draw[white!70, thick] (-0.4,6.3) -- (6.5,7.9) -- (13.4,6.3);
+    \node[font=\Large\bfseries, text=gold] at (6.5,6.85) {Var finns allt?};
+    % floors
+    \draw[room] (0,4.5) rectangle (13,6.2);
+    \draw[room] (0,2.2) rectangle (6,4.35);
+    \draw[room] (6.15,2.2) rectangle (9.4,4.35);
+    \draw[room] (9.55,2.2) rectangle (13,4.35);
+    \draw[room] (0,0) rectangle (13,2.05);
+    \node[rname] at (0.1,6.15) {Övervåningen};
+    \node[rname] at (0.1,4.3) {Vardagsrummet};
+    \node[rname] at (6.25,4.3) {Köket};
+    \node[rname] at (9.65,4.3) {Hallen};
+    \node[rname] at (0.1,2.0) {Källaren};
+    % challenges
+    \node[item] at (0.4,5.15) {\ikon{balansboll}\ Balansboll {\footnotesize\textcolor{white!70}{(start här, ner till källaren och tillbaka)}}};
+    \node[item] at (0.4,3.4) {\ikon{filt}\ Vänd filten};
+    \node[item] at (0.4,2.75) {\ikon{1f4c4}\ Krypa genom A4};
+    \node[item, align=left] at (6.4,3.1) {\ikon{1f3b2}\ Länder +\\\phantom{\ikon{1f3b2}}\ Tärning};
+    \node[item, align=left] at (9.8,3.1) {\ikon{kubb}\ Stapla kubb};
+    \node[item] at (0.4,1.15) {\ikon{1f3af}\ Nerf-burkar};
+    \node[item] at (4.4,1.15) {\ikon{1f388}\ Ballongen i luften};
+  \end{tikzpicture}
+\end{frame}
+
 \begin{frame}{Knasregler \emo{1f92a}}
   Gäller tills ni klarat utmaningen.\\
   Bryter ni mot den: \hl{tillbaka till START} och börja om!\\[3mm]
