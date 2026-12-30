@@ -1,0 +1,65 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{titlesec}
+\usepackage{lmodern}
+\usepackage{parskip}
+\input{settings}
+
+% Stor rubrik
+\titleformat{\section}
+  {\Huge\bfseries\centering}
+  {}
+  {0pt}
+  {}
+
+% Mindre beskrivning
+\newcommand{\task}[2]{
+  \section*{#1}
+  \vspace{1cm}
+  \Large #2
+  \newpage
+}
+
+\begin{document}
+
+\task{Krypa genom A4}
+{Använd saxen för att klippa ett hål i A4-papperet som hela gruppen sedan ska krypa igenom.}
+
+\task{Länder + Tärning}
+{Säg ett nytt unikt land och slå ett slag med två tärningar för att lyckas slå två 6:or.
+Den som är yngre än 8 år får säga ett djur i stället för ett land.}
+
+\task{Balansboll}
+{Balansera en innebandyboll ovanpå en disk och gå igenom hinderbanan. Faller bollen får man börja om vid det senaste hindret.}
+
+\task{Stapla kubb}
+{Stapla X antal kubb, stående, ovanpå varandra.}
+
+\task{Ballongen i luften}
+{Håll två ballonger i luften i 30 sekunder. Ingen får röra samma ballong två gånger i rad.
+Nuddar en ballong golvet börjar ni om.}
+
+\task{Vänd filten}
+{Hela laget ställer sig på filten. Vänd filten upp och ner utan att någon nuddar golvet.
+Nuddar någon golvet börjar ni om.}
+
+\task{Nerf-burkar}
+{Skjut ner alla 5 burkar. Man skjuter från sin ålderslinje och ni turas om: ett skott per person, sedan är det nästas tur.
+Alla burkar ska ligga ner samtidigt.}
+
+\task{Finalen}
+{Lägg token-korten i samma ordning som på ert facit, läst radvis från vänster till höger.
+Facit ligger i källaren. En person i taget från laget får gå dit.
+\begin{enumerate}
+  \item Spring ner i källaren och träffa hinken med tennisbollen från din ålderslinje.
+  \item Nu får du titta på facit. Facit får inte tas med eller fotograferas.
+  \item Gå upp. För att komma in i vardagsrummet måste du säga
+        \emph{``Mitt bästa minne från 2026 är \ldots''}.
+        Man får inte säga ett minne som någon redan sagt.
+  \item Nu får hela laget hjälpas åt att placera korten.
+\end{enumerate}
+När ni tror att ordningen är rätt vänder ni korten åt sidan, som en boksida.
+Om alla vågor sitter ihop har ni vunnit! Sitter något kort fel vänder ni tillbaka korten och fortsätter.}
+
+\end{document}

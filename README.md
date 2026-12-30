@@ -1,16 +1,27 @@
-Generera sinus-vågor genom
+# Mästarjakten
+
+| Fil | Innehåll |
+|---|---|
+| `info.tex` | Beamer-presentation (16:9) att visa på TV:n |
+| `uppgifter.tex` | En sida per utmaning + finalen |
+| `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
+| `begransningar.tex` | Begränsningskort att klippa ut |
+| `settings.tex` | Gemensamma inställningar: sekunder per poäng, max försprång, tider |
+| `tokens.py` | Token-kort + facit till finalen |
+
+Kompilera dokumenten:
 ```
- python tokens2.py
+latexmk -pdf info.tex uppgifter.tex topplista.tex begransningar.tex
 ```
 
-Flytta de genererade pdf-filerna till mappen 'split'
+## Token-kort
 ```
-mkdir split
-mv *.pdf split/
+python tokens.py --list                                   # symbol-set: smileys, animals, newyear, letters, shapes
+python tokens.py --set smileys --cols 5 --rows 4 --version 1 2 3 4
 ```
+En version per lag. Versionen är också slumpfrö, så samma version ger samma kort.
+Resultatet hamnar i `build/tokens_<set>_<cols>x<rows>_v<NNN>.pdf`:
+1. vågsida, 2. symbolsida, 3. facit.
 
-Kör gen4.py för att generera en pdf med token-kort att klippa ut, och en 'facit-grid'
-```
-python gen4.py
-```
-Notera att 'version' kan ändras manuellt i gen4, vilket ändrar filnamnet och versionsnummret på token-korten
+Skriv ut sida 1–2 dubbelsidigt (vänd längs långsidan) i 100 % skala, och facit separat.
+Korten ska vändas åt sidan (som en boksida) för att vågorna ska sitta ihop.

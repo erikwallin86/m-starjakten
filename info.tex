@@ -1,0 +1,174 @@
+\documentclass[aspectratio=169,17pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{roboto}
+\usepackage{twemojis}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\input{settings}
+
+\definecolor{night}{HTML}{0B1D3A}
+\definecolor{gold}{HTML}{F2C14E}
+\setbeamercolor{background canvas}{bg=night}
+\setbeamercolor{normal text}{fg=white}
+\setbeamercolor{frametitle}{fg=gold}
+\setbeamercolor{itemize item}{fg=gold}
+\setbeamercolor{enumerate item}{fg=gold}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\textbullet}
+\newcommand{\emo}[1]{\twemoji[height=1em]{#1}}
+\newcommand{\hl}[1]{\textcolor{gold}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{frame}
+  \centering
+  \twemoji[height=2.2cm]{1f386}\quad\twemoji[height=2.2cm]{1f3c6}\quad\twemoji[height=2.2cm]{1f387}\\[6mm]
+  {\Huge\bfseries\textcolor{gold}{Mästarjakten}}\\[3mm]
+  {\Large Nyårsupplagan 2026}
+\end{frame}
+
+\begin{frame}{Så går det till}
+  \begin{itemize}
+    \item Välj \hl{själva} vilken utmaning ni gör
+    \item En utmaning: \hl{ett lag i taget}
+    \item Dra ett \hl{begränsningskort} när ni börjar \emo{1f0cf}\\
+          {\small Det gäller tills ni klarat utmaningen. Bryter ni mot det börjar ni om.}
+    \item Ni behöver inte göra alla utmaningar
+    \item Utmaningarna pågår till kl.\ \hl{\slutTid}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Poäng}
+  \begin{itemize}
+    \item Klarade? Skriv lagnamnet på \hl{topplistan} \emo{1f4dd}
+    \item Först in får \hl{5 p}, sedan 4, 3, 2, 1
+    \item Taktik: välj utmaningar som inga andra hunnit göra!
+  \end{itemize}
+  \vspace{4mm}
+  \centering
+  \begin{tikzpicture}[box/.style={draw=gold, thick, minimum width=2cm, minimum height=1cm, font=\bfseries}]
+    \foreach \p [count=\i] in {5,4,3,2,1}
+      \node[box] at (\i*2.3,0) {\p\ p};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Begränsningar}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    Exempel:
+    \begin{itemize}
+      \item Vuxna får inte prata \emo{1f910}
+      \item Bara den yngsta får ge instruktioner
+      \item Allt ni säger måste sjungas \emo{1f3b5}
+    \end{itemize}
+    \column{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \node[draw=gold, fill=gold!25, text=night, thick, minimum width=4.4cm, minimum height=3cm,
+            align=center, rounded corners] {\Large\bfseries Dubbel trubbel\\[2mm]\normalsize Dra två nya kort.\\Båda gäller!};
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Utmaningarna}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item \emo{1f4c4} Krypa genom A4
+      \item \emo{1f3b2} Länder + Tärning
+      \item \emo{1f3d1} Balansboll
+      \item \emo{1fab5} Stapla kubb
+    \end{itemize}
+    \column{0.48\textwidth}
+    \begin{itemize}
+      \item \emo{1f388} Ballongen i luften
+      \item \emo{1f9e3} Vänd filten
+      \item \emo{1f3af} Nerf-burkar
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Finalen \emo{1f3c1}}
+  \footnotesize\setlength{\leftmargini}{1.2em}
+  \begin{tikzpicture}[fstep/.style={draw=gold, thick, rounded corners, align=center,
+                      minimum width=3.4cm, minimum height=1.7cm, text width=3.2cm},
+                      arr/.style={->, gold, very thick}, node distance=5mm and 7mm]
+    \node[fstep] (a) {\emo{1f3c3} Spring ner i källaren};
+    \node[fstep, right=of a] (b) {\emo{1f3be} Träffa hinken};
+    \node[fstep, right=of b] (c) {\emo{1f440} Titta på facit};
+    \node[fstep, below=of c] (d) {\emo{2b06} Gå upp};
+    \node[fstep, left=of d] (e) {\emo{1f5e3} ``Mitt bästa minne från 2026 är \ldots''};
+    \node[fstep, left=of e] (f) {\emo{1f9e9} Laget placerar korten};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+    \draw[arr] (d) -- (e); \draw[arr] (e) -- (f);
+  \end{tikzpicture}
+
+  \vspace{3mm}
+  En person i taget. Samma minne får inte sägas två gånger.
+  Vänd korten åt sidan: sitter alla vågor ihop har ni vunnit!
+\end{frame}
+
+\begin{frame}{Försprång i finalen \emo{23f1}}
+  \begin{itemize}
+    \item Laget med flest poäng startar först
+    \item Övriga startar \hl{\sekPerPoang\ s senare per poäng} de ligger efter
+    \item Max \hl{\maxForsprang\ s}
+  \end{itemize}
+  \vspace{3mm}
+  \centering
+  \begin{tabular}{lcc}
+    \hline
+    Lag & Poäng & Startar \\ \hline
+    Raketerna & 18 & direkt \\
+    Smällarna & 15 & +15 s \\
+    Tomtebloss & 4 & +60 s (max) \\ \hline
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Kastlinjer}
+  \centering
+  Samma linjer för tennisbollen och nerf-pistolen\\[8mm]
+  \begin{tikzpicture}[x=1cm]
+    \draw[gold, ultra thick, ->] (0,0) -- (12.5,0);
+    \node[above] at (12.5,0.2) {\twemoji[height=1.2cm]{1f3af}};
+    \foreach \x/\l in {1.5/{12+ och vuxna}, 6/{8--11 år}, 10.5/{7 år och yngre}} {
+      \draw[white, line width=3pt] (\x,-0.4) -- (\x,0.4);
+      \node[below=4mm, align=center] at (\x,0) {\l};
+    }
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Sammanfattning}
+  \footnotesize\setlength{\leftmargini}{1.2em}
+  \begin{columns}[T]
+    \column{0.31\textwidth}
+    \hl{\emo{1f3c3} Utmaningar}\\[1mm]
+    \begin{itemize}\setlength{\itemsep}{0pt}
+      \item Välj själva, ett lag per utmaning
+      \item Dra ett begränsningskort först. Bryter ni mot det: börja om
+      \item \hl{Dubbel trubbel}: dra två nya kort
+      \item Pågår till kl.\ \slutTid
+    \end{itemize}
+    \column{0.31\textwidth}
+    \hl{\emo{1f4dd} Poäng och försprång}\\[1mm]
+    \begin{itemize}\setlength{\itemsep}{0pt}
+      \item Skriv lagnamnet på topplistan
+      \item Först in: 5 p, sedan 4, 3, 2, 1
+      \item Ledaren startar finalen först, övriga \sekPerPoang\ s senare per poäng (max \maxForsprang\ s)
+    \end{itemize}
+    \column{0.31\textwidth}
+    \hl{\emo{1f3c1} Finalen}\\[1mm]
+    \begin{enumerate}\setlength{\itemsep}{0pt}
+      \item Källaren: träffa hinken från din linje
+      \item Titta på facit
+      \item Upp: ``Mitt bästa minne från 2026 är \ldots''
+      \item Laget placerar korten
+      \item Vänd åt sidan: hela vågor = vinst!
+    \end{enumerate}
+  \end{columns}
+  \centering
+  Kastlinjer: \hl{${\le}7$ år} närmast, \hl{8--11 år} i mitten, \hl{12+ och vuxna} längst bort
+\end{frame}
+
+\end{document}

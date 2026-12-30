@@ -1,0 +1,49 @@
+\documentclass[a4paper,12pt,landscape]{article}
+\usepackage[margin=1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{roboto}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% One card; six per page (2 x 3), flows automatically
+\newcommand{\card}[2][gray!10]{%
+  \tikz\node[draw, thick, fill=#1, minimum width=13.5cm, minimum height=6.2cm,
+             text width=12cm, align=center, font={\Huge\hyphenpenalty=10000\relax}] {#2};%
+  \hspace{-0.4pt}\ignorespaces}
+\newcommand{\metacard}[2]{\card[yellow!30]{{\Huge\bfseries #1}\\[4mm]#2}}
+
+\begin{document}
+\centering
+
+\card{Ni måste viska till varandra}
+\card{Efter varje försök måste hela gruppen klappa händerna}
+\card{Bara en person i taget får tala}
+\card{Varje person får bara använda en av sina händer}
+\card{Man måste räcka upp handen innan man ställer en fråga}
+\card{Ni måste kalla varandra ``Ers majestät''}
+
+\card{Alla måste säga ``bra förslag'' när någon ger ett förslag}
+\card{Vuxna får inte prata}
+\card{Bara den yngsta får ge instruktioner}
+\card{Ni får inte säga ``ja'' eller ``nej''}
+\card{Ingen får visa tänderna}
+\card{Ni måste prata som pirater}
+
+\card{Ni måste prata med robotröst}
+\card{Varje mening måste börja med ``Gott nytt år''}
+\card{Ni måste hålla varandra i händerna hela tiden}
+\card{Ni får bara förflytta er som pingviner}
+\card{Allt ni säger måste sjungas}
+\card{En ny person måste utföra varje försök}
+
+\metacard{Dubbel trubbel}{Dra två nya kort.\\ Båda gäller!}
+\metacard{Dubbel trubbel}{Dra två nya kort.\\ Båda gäller!}
+
+\end{document}
+
+% Fler idéer (ej använda):
+% Alla måste prata i tredje person
+% Endast ja/nej-svar får användas
+% Den som pratar måste ha ögonkontakt med någon annan
+% Alla får bara prata i ord på högst tre bokstäver

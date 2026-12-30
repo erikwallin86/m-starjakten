@@ -1,0 +1,30 @@
+\documentclass[a4paper,12pt,landscape]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{roboto}
+\usepackage{array}
+\pagestyle{empty}
+\input{settings}
+
+\newcolumntype{P}{>{\centering\arraybackslash\large\bfseries}m{3.05cm}}
+\newcommand{\row}[1]{\rule[-1.1cm]{0pt}{2.4cm}\Huge\bfseries #1\,\large p & & & & & & & \\ \hline}
+
+\begin{document}
+\begin{center}
+{\Huge\bfseries Topplista}\\[2mm]
+{\large Klarade ni utmaningen? Skriv lagnamnet på första lediga plats.}\\[5mm]
+\begin{tabular}{|>{\centering\arraybackslash}m{1.3cm}|P|P|P|P|P|P|P|}
+\hline
+\rule[-8mm]{0pt}{1.9cm} & Krypa genom A4 & Länder + Tärning & Balansboll & Stapla kubb
+ & Ballongen i luften & Vänd filten & Nerf-burkar \\ \hline\hline
+\row{5}
+\row{4}
+\row{3}
+\row{2}
+\row{1}
+\end{tabular}
+
+\vspace{5mm}
+{\large Försprång i finalen: \sekPerPoang{} s per poäng, max \maxForsprang{} s.}
+\end{center}
+\end{document}
