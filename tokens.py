@@ -16,6 +16,7 @@ Examples:
   python tokens.py --list                           # show available symbol sets
   python tokens.py --calibrate                      # duplex test page -> build/duplex_test_a4.pdf
   python tokens.py --offset-x 1.5 --offset-y -1     # shift the symbol side [mm], from the test page
+  python tokens.py --calibrate --offset-x 1.5 --offset-y -1   # corrected test page: crosses on 0
 """
 import argparse
 import math
@@ -206,11 +207,12 @@ def compile_tex(tex):
                        cwd=tex.parent, check=True, stdout=subprocess.DEVNULL)
 
 
-def calibration_tex(paper):
+def calibration_tex(paper, offset=(0, 0)):
     """Duplex test page: crosses on page 1, mm rulers behind them on page 2.
 
     Held against the light with page 2 facing you, the crosses shine through;
     the ruler readings [mm] are the --offset-x / --offset-y to use.
+    With an offset, page 2 is shifted like the symbol side: the crosses should then land on 0.
     """
     page_w, page_h = PAPERS[paper]
     dx, dy = page_w / 2 - MARGIN - 1.5, page_h / 2 - MARGIN - 1.5
@@ -225,7 +227,10 @@ def calibration_tex(paper):
     for x, y in points:
         out.append(rf"\draw[red, line width=0.3mm] ({x - 1},{y}) -- ({x + 1},{y}) ({x},{y - 1}) -- ({x},{y + 1});")
     out.append(r"\end{tikzpicture}\newpage")
-    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]")
+    out.append(r"\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, "
+               rf"xshift={offset[0]}mm, yshift={offset[1]}mm]")
+    if offset != (0, 0):
+        out.append(rf"\node[font=\large\bfseries, red] at (0,6) {{Korrigerad med x = {offset[0]} mm, y = {offset[1]} mm: kryssen ska hamna på 0}};")
     out.append(r"\node[align=center, font=\large] at (0,4) {\bfseries Sida 2\\[2mm]"
                r"Läs av var det röda krysset syns (mm).\\"
                r"Vågrätt värde = \texttt{--offset-x}, lodrätt värde = \texttt{--offset-y}.\\"
@@ -268,8 +273,10 @@ def main():
     build = Path("build")
     build.mkdir(exist_ok=True)
     if args.calibrate:
-        tex = build / f"duplex_test_{args.paper}.tex"
-        tex.write_text(calibration_tex(args.paper), encoding="utf-8")
+        offset = (args.offset_x, args.offset_y)
+        suffix = "" if offset == (0, 0) else f"_x{args.offset_x:g}_y{args.offset_y:g}"
+        tex = build / f"duplex_test_{args.paper}{suffix}.tex"
+        tex.write_text(calibration_tex(args.paper, offset), encoding="utf-8")
         compile_tex(tex)
         print(tex.with_suffix(".pdf"))
         return

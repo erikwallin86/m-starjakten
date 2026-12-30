@@ -64,3 +64,9 @@ Använd värdena när du genererar korten:
 python tokens.py --offset-x 1.5 --offset-y -1
 ```
 För knasregel-korten: sätt samma värden i `\backdx` och `\backdy` i `knasregler.tex`.
+Kontrollera korrigeringen med en korrigerad testsida, där kryssen ska hamna på 0:
+```
+python tokens.py --calibrate --offset-x -2.5 --offset-y -3
+```
+Med `make` sätts värdena med `OFFSET_X`/`OFFSET_Y` (`make tokens OFFSET_X=0 OFFSET_Y=0`, `make calibrate-check`).
+Förskjutningen gäller en viss skrivare och pappersstorlek. Mät om för A3.
