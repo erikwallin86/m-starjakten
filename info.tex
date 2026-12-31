@@ -71,23 +71,25 @@
     \draw[room] (6.0,4.2) rectangle (15.0,7.4);
     \draw[room] (6.0,0.2) rectangle (15.0,3.8);
     \node[anchor=north west, text=white!70] at (6.05,7.35) {Vardagsrummet};
-    \node[anchor=north west, text=white!70] at (6.05,3.75) {Källaren};
+    \node[anchor=north west, text=white!70] at (6.05,3.75) {Källaren: \textcolor{gold}{bara en per lag åt gången}};
     \foreach \k in {0,...,7}
       \draw[white!70, thick] (12.6+\k*0.3,4.2-\k*0.45) -- ++(0.3,0) -- ++(0,-0.45);
-    \node[text=white!70] at (14.2,0.85) {trappan};
+    \node[text=white!70] at (14.45,0.4) {trappan};
 
     % 1: run down
-    \draw[arr, dashed] (13.1,4.1) -- (14.5,2.3);
+    \draw[arr, dashed] (13.1,4.1) -- (14.6,1.4);
     \node[num] at (14.15,3.55) {1};
     % 3: hit the bucket
-    \node at (6.7,0.95) {\twemoji[height=0.6cm]{1faa3}};
+    \node at (6.7,2.25) {\twemoji[height=0.6cm]{1faa3}};
     \foreach \x/\l in {8.2/{${\le}7$ år}, 9.2/{8--11 år}, 10.2/{12+}} {
-      \draw[white, very thick] (\x,0.7) -- (\x,1.3);
-      \node[below, lbl] at (\x,0.7) {\l};
+      \draw[white, very thick] (\x,2.0) -- (\x,2.6);
+      \node[below, lbl] at (\x,2.0) {\l};
     }
-    \node at (10.8,1.15) {\twemoji[height=0.35cm]{1f3be}};
-    \draw[arr, densely dotted] (10.6,1.45) to[bend right=30] node[num] {3} (7.0,1.35);
-    % 2: facit (miniatyr av det riktiga facit)
+    \node at (10.8,2.45) {\twemoji[height=0.35cm]{1f3be}};
+    \draw[arr, densely dotted] (10.6,2.75) to[bend right=25] node[num] {3} (7.0,2.65);
+    % 2: facit (miniatyr av det riktiga facit), under hinken
+    \draw[arr, densely dotted] (14.3,0.75) -- (7.4,0.75);
+    \begin{scope}[shift={(0,-1.53)}]
     \fill[white] (6.25,1.88) rectangle (7.29,3.13);
     \node[text=night, font=\fontsize{3}{3}\selectfont\bfseries] at (6.77,3.04) {Facit};
     \draw[fill=yellow!35, draw=black, line width=0.1pt] (6.35,2.76) rectangle ++(0.14,0.14);
@@ -150,12 +152,13 @@
     \node[inner sep=0] at (6.98,2.11) {\twemoji[height=0.09cm]{2b50}};
     \draw[fill=orange!28, draw=black, line width=0.1pt] (7.05,2.04) rectangle ++(0.14,0.14);
     \node[inner sep=0] at (7.12,2.11) {\twemoji[height=0.09cm]{1f37f}};
-    \node[num] at (7.5,2.9) {2};
-    \node[lbl, anchor=west] at (7.7,2.6) {titta, men ta inte med};
-    \node[lbl, anchor=north west, text=gold] at (7.7,3.72) {bara en per lag åt gången};
-    % back up the stairs to 4
-    \draw[arr, densely dotted] (10.1,2.45) to[bend left=20] (10.85,1.45);
-    \draw[arr, dashed, rounded corners=4mm] (11.1,1.2) -- (14.0,1.6) -- (12.55,3.75) -- (12.45,4.35);
+    \end{scope}
+    \node[num] at (7.55,1.5) {2};
+    \node[lbl, anchor=west] at (7.75,1.1) {titta, men ta inte med};
+    % from facit to the throwing line
+    \draw[arr, densely dotted] (10.2,1.15) to[bend right=35] (10.85,2.2);
+    % back up along the stairs to 4
+    \draw[arr, dashed, rounded corners=3mm] (11.05,2.45) -- (13.3,2.3) -- (12.35,4.3);
     % 4: memory at the door
     \node[num] at (12.5,4.5) {4};
     \node[draw=gold, fill=gold!20, text=night, rounded corners, align=center, text width=1.9cm,
