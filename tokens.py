@@ -265,9 +265,9 @@ def calibration_tex(paper, offset=(0, 0)):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--set", default="newyear", choices=SYMBOL_SETS)
+    parser.add_argument("--set", default="newyear36", choices=SYMBOL_SETS)
     parser.add_argument("--rows", type=int, default=5)
-    parser.add_argument("--cols", type=int, default=5)
+    parser.add_argument("--cols", type=int, default=6)
     parser.add_argument("--paper", default="a4", choices=PAPERS)
     parser.add_argument("--width", type=float, help="card width [cm] (default: fill the page)")
     parser.add_argument("--aspect", type=float, default=1.3, help="card height / width")

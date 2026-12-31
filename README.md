@@ -26,26 +26,26 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 | Vad | Fil | Sidor | Papper | Utskrift | Var |
 |---|---|---|---|---|---|
 | Testsida för dubbelsidigt | `build/testsida/duplex_test_a3.pdf` / `_a4.pdf` (`make calibrate`) | 1–2 | A3 (eller A4) | dubbelsidigt, långsidan | först, för att mäta förskjutning |
-| Finalkort, ett ark per lag | `build/finalkort/a3/tokens_newyear_5x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 25 kort/lag |
+| Finalkort, ett ark per lag | `build/finalkort/a3/tokens_newyear36_6x5_a3_v001.pdf` … `v005.pdf` | 1–2 | A3 | dubbelsidigt, långsidan, färg | laminera, klipp ut 30 kort/lag |
 | Facit, ett per lag | samma filer | 3 | A3 eller A4 (anpassa) | enkelsidigt, färg | källaren |
-| *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/finalkort/a4_poker/…_v00N.pdf` (`make tokens-poker`) | 1–6 (3 ark), facit 7 | A4 | dubbelsidigt, färg | som ovan |
+| *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/finalkort/a4_poker/…_v00N.pdf` (`make tokens-poker`) | 1–8 (4 ark), facit 9 | A4 | dubbelsidigt, färg | som ovan |
 | *Alternativ:* samma på A3 | `build/finalkort/a3_poker/…_v00N.pdf` | 1–4 (2 ark), facit 5 | A3 | dubbelsidigt, färg | som ovan |
 | Knasregler | `knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
 | START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
 | Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
-| Instruktioner, en per utmaning | `info.pdf` | 16–22 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
-| Finalens instruktion | `uppgifter.pdf` | 8 | A4 | enkelsidigt | vid finalbordet |
+| Instruktioner, en per utmaning | `info.pdf` | 16–23 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
+| Finalens instruktion | `uppgifter.pdf` | 9 | A4 | enkelsidigt | vid finalbordet |
 | TV-presentation | `info.pdf` (eller `build/tv/mastarjakten.pptx`) | 1–15 | – | visas på TV:n | – |
 
-`uppgifter.pdf` sida 1–7 är samma utmaningsinstruktioner som `info.pdf` 16–22, i stående A4-format. Välj den variant du vill.
+`uppgifter.pdf` sida 1–8 är samma utmaningsinstruktioner som `info.pdf` 16–23, i stående A4-format. Välj den variant du vill.
 
-Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasregler) och 10 A4 enkelsidigt.
+Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasregler) och 11 A4 enkelsidigt.
 
 ## Att plocka fram
 
 **Förberedelser**
 - Laminator + A3-fickor, sax eller skärmaskin (finalkort, knasregler)
-- 5 kuvert eller påsar, ett per lag, märkta med lagfärg (lagens 25 finalkort)
+- 5 kuvert eller påsar, ett per lag, märkta med lagfärg (lagens 30 finalkort)
 - Tejp eller häftmassa, tuschpennor
 
 **START och topplistan**
@@ -61,12 +61,13 @@ Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasr
 - Ballongen i luften: ballonger (+ reserv) och en klocka/timer som inte är någons telefon (knasregel!)
 - Vänd filten: en filt som hela laget precis får plats på
 - Nerf-burkar: nerf-pistol + pilar, 5 tomma burkar, ett bord eller en pall att ställa dem på
+- Pricka 30 sekunder: en klocka/timer som inte är någons telefon (knasregel!)
 
 **Kastlinjer** (nerf och finalen): maskeringstejp för tre linjer, ≤7 år, 8–11 år, 12+ och vuxna
 
 **Finalen**
 - Källaren: hink, några tennisbollar, kastlinjer, de 5 facit uppsatta åtskilda (eller i plastfickor)
-- Vardagsrummet: en yta per lag för en rad med 25 kort (ca 1,3 m med A3-kort), finalens instruktion
+- Vardagsrummet: en yta per lag för en rad med 30 kort (ca 1,4 m med A3-kort), finalens instruktion
 - Klocka/timer för starterna var 30:e sekund
 
 **Övrigt**
@@ -75,17 +76,18 @@ Totalt: 5 A3-ark dubbelsidigt (finalkort), 5 facit, 2 A4-ark dubbelsidigt (knasr
 
 ## Finalkort
 ```
-python tokens.py                    # 5x5 nyårssymboler på A4, lag 1-5
+python tokens.py                    # 6x5 nyårssymboler (newyear36) på A4, lag 1-5
 python tokens.py --paper a3         # samma på A3 (för laminering)
 python tokens.py --version 2        # bara lag 2
-python tokens.py --list             # symbol-set: newyear, smileys, animals, letters, shapes
+python tokens.py --list             # symbol-set: newyear36, newyear, smileys, animals, letters, shapes
 ```
 En version per lag. Versionen är också slumpfrö, så samma version ger samma kort.
 Varje lag har en egen färg (ram runt symbolerna och på facit): 1 röd, 2 blå, 3 grön, 4 orange, 5 lila.
 `--cols`, `--rows`, `--aspect` (höjd/bredd) och `--width` ändrar grid och kortformat.
-`--poker` ger kort i pokerformat (6,3×8,8 cm) uppdelade på flera ark: 3×3 per A4 (3 ark/lag), 4×4 per A3 (2 ark/lag). En rad med 25 kort blir då ca 1,6 m.
+`--poker` ger kort i pokerformat (6,3×8,8 cm) uppdelade på flera ark: 3×3 per A4 (3 ark/lag), 4×4 per A3 (2 ark/lag). En rad med 30 kort blir då ca 1,9 m.
 
-Med `python tokens.py` hamnar resultatet i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf` (eller `--outdir`); `make` lägger dem i `build/finalkort/<papper>/`:
+Med `python tokens.py` hamnar resultatet i `build/tokens_<set>_<cols>x<rows>_<paper>_v<NNN>.pdf` (eller `--outdir`); `make` lägger dem i `build/finalkort/<papper>/`. Andra rutnät: `make tokens-5x5` (ursprungliga 28 nyårssymboler) och `make tokens-6x6` hamnar i `build/finalkort/<k>x<r>/`.
+
 1. vågsida, 2. symbolsida, 3. facit.
 
 Skriv ut sida 1–2 dubbelsidigt (vänd längs långsidan) i 100 % skala, och facit separat.

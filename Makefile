@@ -1,7 +1,7 @@
 # Bygg allt som ska visas och skrivas ut: make
 # Dokumenten (info, uppgifter, topplista, knasregler, start) hamnar som pdf i projektmappen.
 # Övrig utdata hamnar i build/:
-#   finalkort/  <papper>[_poker]/  finalkort + facit per lag
+#   finalkort/  <papper>[_poker]/  finalkort + facit per lag (6x5); andra rutnät i <k>x<r>/
 #   testsida/   testsidor för dubbelsidig utskrift
 #   tv/         mastarjakten.pptx (för TV:n)
 #   utskrift_a4_x.._y../  allt korrigerat för den lokala A4-skrivaren
@@ -41,19 +41,19 @@ tokens-poker:
 	python tokens.py --poker --paper a4 $(OFFSET) --outdir $(CARDDIR)/a4_poker
 	python tokens.py --poker --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/a3_poker
 
-# Test med större rutnät (6 kolumner), i egna mappar så att 5x5 finns kvar.
-# newyear36 = de 28 nyårssymbolerna + 8 till (newyear och dess blandning är orörda)
-# $(call grid,kolumner,rader)
+# Andra rutnät i egna mappar (standard är 6x5 med newyear36: 6 av 8 uppdrag x 5 kort).
+# newyear = de ursprungliga 28 nyårssymbolerna (5x5), newyear36 = 8 till
+# $(call grid,set,kolumner,rader)
 define grid
-	python tokens.py --set newyear36 --cols $(1) --rows $(2) --paper a4 $(OFFSET) --outdir $(CARDDIR)/$(1)x$(2)/a4
-	python tokens.py --set newyear36 --cols $(1) --rows $(2) --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/$(1)x$(2)/a3
-	python tokens.py --set newyear36 --cols $(1) --rows $(2) --poker --paper a4 $(OFFSET) --outdir $(CARDDIR)/$(1)x$(2)/a4_poker
-	python tokens.py --set newyear36 --cols $(1) --rows $(2) --poker --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/$(1)x$(2)/a3_poker
+	python tokens.py --set $(1) --cols $(2) --rows $(3) --paper a4 $(OFFSET) --outdir $(CARDDIR)/$(2)x$(3)/a4
+	python tokens.py --set $(1) --cols $(2) --rows $(3) --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/$(2)x$(3)/a3
+	python tokens.py --set $(1) --cols $(2) --rows $(3) --poker --paper a4 $(OFFSET) --outdir $(CARDDIR)/$(2)x$(3)/a4_poker
+	python tokens.py --set $(1) --cols $(2) --rows $(3) --poker --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/$(2)x$(3)/a3_poker
 endef
+tokens-5x5:
+	$(call grid,newyear,5,5)
 tokens-6x6:
-	$(call grid,6,6)
-tokens-6x5:
-	$(call grid,6,5)
+	$(call grid,newyear36,6,6)
 
 # Testsidor för dubbelsidig utskrift, A4 och A3
 calibrate:
@@ -79,4 +79,4 @@ phone: docs
 clean:
 	rm -rf build
 
-.PHONY: all docs tokens tokens-poker tokens-6x6 tokens-6x5 calibrate calibrate-check print-a4 phone clean
+.PHONY: all docs tokens tokens-poker tokens-5x5 tokens-6x6 calibrate calibrate-check print-a4 phone clean

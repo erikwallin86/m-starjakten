@@ -6,17 +6,24 @@
 \pagestyle{empty}
 \input{settings}
 
-\newcolumntype{P}{>{\centering\arraybackslash\large\bfseries}m{3.05cm}}
-\newcommand{\row}[1]{\rule[-1.1cm]{0pt}{2.4cm}\Huge\bfseries #1\,\large p & & & & & & & \\ \hline}
+\newcolumntype{P}{>{\centering\arraybackslash\large\bfseries}m{2.6cm}}
+\newcommand{\hd}[1]{\parbox[c][1.9cm][c]{\linewidth}{\centering #1}}
+\newcommand{\row}[1]{\rule[-1.1cm]{0pt}{2.4cm}\Huge\bfseries #1\,\large p & & & & & & & & \\ \hline}
 
 \begin{document}
 \begin{center}
 {\Huge\bfseries Topplista}\\[2mm]
 {\large Klarade ni utmaningen? Skriv lagnamnet på första lediga plats och hämta 5 finalkort.}\\[5mm]
-\begin{tabular}{|>{\centering\arraybackslash}m{1.3cm}|P|P|P|P|P|P|P|}
+\begin{tabular}{|>{\centering\arraybackslash}m{1.3cm}|P|P|P|P|P|P|P|P|}
 \hline
-\rule[-8mm]{0pt}{1.9cm} & Krypa genom A4 & Länder + Tärning & Balansboll & Stapla kubb
- & Ballongen i luften & Vänd filten & Nerf-burkar \\ \hline\hline
+ & \hd{Krypa genom A4}
+ & \hd{Länder + Tärning}
+ & \hd{Balansboll}
+ & \hd{Stapla kubb}
+ & \hd{Ballongen i luften}
+ & \hd{Vänd filten}
+ & \hd{Nerf-burkar}
+ & \hd{Pricka 30 sekunder} \\ \hline\hline
 \row{5}
 \row{4}
 \row{3}
