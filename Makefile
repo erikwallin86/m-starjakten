@@ -1,5 +1,5 @@
 # Bygg allt som ska visas och skrivas ut: make
-# Dokumenten (info, uppgifter, topplista, knasregler, start) hamnar som pdf i projektmappen.
+# Dokumenten (info, uppgifter, topplista, knasregler, start, oversikt-a3) hamnar som pdf i projektmappen.
 # Övrig utdata hamnar i build/:
 #   finalkort/  <papper>[_poker]/  finalkort + facit per lag (6x5); andra rutnät i <k>x<r>/
 #   testsida/   testsidor för dubbelsidig utskrift
@@ -34,6 +34,8 @@ docs:
 	$(LATEX) $(addsuffix .tex,$(DOCS))
 	latexmk -c -quiet -outdir=$(DOCDIR) $(addsuffix .tex,$(DOCS))
 	rm -f $(DOCDIR)/*.nav $(DOCDIR)/*.snm $(DOCDIR)/*.vrb
+	# Översiktsbilden (sida 2) som A3-affisch
+	pdfjam --quiet --a3paper --landscape --outfile $(DOCDIR)/oversikt-a3.pdf $(DOCDIR)/info.pdf 2
 
 tokens:
 	python tokens.py --paper $(PAPER) $(call OFFSET_FOR,$(PAPER)) --outdir $(CARDDIR)/$(PAPER)
@@ -77,7 +79,7 @@ print-a3: docs
 	python tokens.py --paper a3 $(OFFSET_A3) --outdir $(PRINTDIR_A3)
 	python tokens.py --poker --paper a3 $(OFFSET_A3) --outdir $(PRINTDIR_A3)
 	python tokens.py --calibrate --paper a3 $(OFFSET_A3) --outdir $(PRINTDIR_A3)
-	cp $(DOCDIR)/knasregler-a3.pdf $(PRINTDIR_A3)/
+	cp $(DOCDIR)/knasregler-a3.pdf $(DOCDIR)/oversikt-a3.pdf $(PRINTDIR_A3)/
 
 # För TV:n: pptx att ladda upp till Google Drive och casta från Google Presentationer
 # (samma som ~/bin/pdf_to_google.sh; pdf2pptx kräver python 3.10)

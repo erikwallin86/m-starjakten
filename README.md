@@ -37,6 +37,7 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 | *Alternativ:* knasregler på A3 (större kort) | `knasregler-a3.pdf` | 1–4 | A3 | dubbelsidigt, långsidan, färg | som ovan |
 | START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
 | Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
+| Översiktsbilden som affisch | `oversikt-a3.pdf` | 1 | A3 | enkelsidigt, färg | på väggen |
 | Instruktioner, en per utmaning | `info.pdf` | 16–23 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
 | Finalens instruktion | `uppgifter.pdf` | 9 | A4 | enkelsidigt | vid finalbordet |
 | TV-presentation | `info.pdf` (eller `build/tv/mastarjakten.pptx`) | 1–15 | – | visas på TV:n | – |
