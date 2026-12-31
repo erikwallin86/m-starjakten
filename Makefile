@@ -41,6 +41,20 @@ tokens-poker:
 	python tokens.py --poker --paper a4 $(OFFSET) --outdir $(CARDDIR)/a4_poker
 	python tokens.py --poker --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/a3_poker
 
+# Test med större rutnät (6 kolumner), i egna mappar så att 5x5 finns kvar.
+# newyear36 = de 28 nyårssymbolerna + 8 till (newyear och dess blandning är orörda)
+# $(call grid,kolumner,rader)
+define grid
+	python tokens.py --set newyear36 --cols $(1) --rows $(2) --paper a4 $(OFFSET) --outdir $(CARDDIR)/$(1)x$(2)/a4
+	python tokens.py --set newyear36 --cols $(1) --rows $(2) --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/$(1)x$(2)/a3
+	python tokens.py --set newyear36 --cols $(1) --rows $(2) --poker --paper a4 $(OFFSET) --outdir $(CARDDIR)/$(1)x$(2)/a4_poker
+	python tokens.py --set newyear36 --cols $(1) --rows $(2) --poker --paper a3 $(OFFSET_A3) --outdir $(CARDDIR)/$(1)x$(2)/a3_poker
+endef
+tokens-6x6:
+	$(call grid,6,6)
+tokens-6x5:
+	$(call grid,6,5)
+
 # Testsidor för dubbelsidig utskrift, A4 och A3
 calibrate:
 	python tokens.py --calibrate --paper a4 --outdir $(TESTDIR)
@@ -65,4 +79,4 @@ phone: docs
 clean:
 	rm -rf build
 
-.PHONY: all docs tokens tokens-poker calibrate calibrate-check print-a4 phone clean
+.PHONY: all docs tokens tokens-poker tokens-6x6 tokens-6x5 calibrate calibrate-check print-a4 phone clean

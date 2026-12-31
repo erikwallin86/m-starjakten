@@ -35,6 +35,8 @@ ANIMALS = """1f436 1f431 1f42d 1f430 1f98a 1f43b 1f43c 1f428 1f42f 1f981 1f42e 1
 NEWYEAR = """1f386 1f387 1f389 1f38a 1f37e 1f942 1f381 1f388 2b50 2744 26c4 1f384
 1f514 23f0 1f319 1f680 1f3a9 1f451 1f382 1f36d 1f36c 1f370 1f3b5 1f3ba 1f941 1f52e
 1f3b2 1f3af""".split()
+# Extra symbols for 6x6; a separate set so that 'newyear' (and its shuffle) stays unchanged
+NEWYEAR36 = NEWYEAR + "1f3c6 1f308 2728 1f9e8 1f37f 1f3a4 1f3b8 1f369".split()
 LETTERS = list("ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ")
 # Colored shapes (fontawesome5 icons): easy to say out loud, e.g. "röd stjärna"
 SHAPES = ["faCircle", "faSquare", "faStar", "faHeart", "faMoon", "faPlay"]
@@ -44,6 +46,7 @@ SYMBOL_SETS = {
     "smileys": [rf"\twemoji[height=0.6\cellw]{{{c}}}" for c in SMILEYS],
     "animals": [rf"\twemoji[height=0.6\cellw]{{{c}}}" for c in ANIMALS],
     "newyear": [rf"\twemoji[height=0.6\cellw]{{{c}}}" for c in NEWYEAR],
+    "newyear36": [rf"\twemoji[height=0.6\cellw]{{{c}}}" for c in NEWYEAR36],
     "letters": [rf"\symfont {c}" for c in LETTERS],
     "shapes": [rf"\symfont\color{{{c}}}\{s}" for s in SHAPES for c in COLORS],
 }
@@ -306,7 +309,7 @@ def main():
         sheet = (int((page_h - 2 * POKER_MARGIN) // h), int((page_w - 2 * POKER_MARGIN) // w))
     else:
         max_w, max_h = page_w - 2 * MARGIN, page_h - 2 * MARGIN
-        w = args.width or round(min(max_w / args.cols, max_h / (args.rows * args.aspect)), 1)
+        w = args.width or math.floor(10 * min(max_w / args.cols, max_h / (args.rows * args.aspect))) / 10
         h = round(w * args.aspect, 2)
         if args.cols * w > max_w or args.rows * h > max_h:
             parser.error(f"{args.cols}x{args.rows} cards of {w}x{h} cm do not fit on {args.paper}")
