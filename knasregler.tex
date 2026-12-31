@@ -1,5 +1,6 @@
 % Knasregel-kort: 3x3 kort i pokerformat (6,3 x 8,8 cm) på A4.
 % Två ark: sida 1/3 framsidor, sida 2/4 baksidor. Skriv ut dubbelsidigt (vänd längs långsidan).
+% Korten finns i knasregler-kort.tex. A3-varianten: knasregler-a3.tex.
 \documentclass[a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=0pt]{geometry}
@@ -7,81 +8,34 @@
 \usepackage{tikz}
 \usepackage{twemojis}
 \pagestyle{empty}
-
-\definecolor{night}{HTML}{0B1D3A}
-\definecolor{gold}{HTML}{F2C14E}
-\newcommand{\cardw}{6.3}
-\newcommand{\cardh}{8.8}
-% Duplex offset of the back side [mm], measured with: python tokens.py --calibrate
+\input{knasregler-kort}
+% Duplex offset of the back side [mm] for the A4 printer, measured with: python tokens.py --calibrate
 \newcommand{\backdx}{-2.5}
 \newcommand{\backdy}{-3}
 
-% Cards are placed by (column, row) in a 3x3 grid centered on the page
-
-% \card{col}{row}{emoji}{text}[fill]
-\newcommand{\card}[5][white]{%
-  \begin{scope}[xshift={(#2-1.5)*\cardw cm}, yshift={(0.5-#3)*\cardh cm}]
-    \draw[gray!50, thin] (0,0) rectangle (\cardw,\cardh);
-    \draw[gold, line width=2.5pt, rounded corners=4mm, fill=#1] (0.3,0.3) rectangle (\cardw-0.3,\cardh-0.3);
-    \node[font=\large\bfseries, text=night] at (\cardw/2,\cardh-0.9) {KNASREGEL};
-    \node at (\cardw/2,\cardh-2.4) {\twemoji[height=1.8cm]{#4}};
-    \node[text width=\cardw cm-1.4cm, align=center, font={\LARGE\bfseries\hyphenpenalty=10000\relax}, text=night]
-      at (\cardw/2,2.9) {#5};
-    \node[font=\scriptsize, text=red!70!black] at (\cardw/2,0.8) {Bryter ni mot regeln: tillbaka till START!};
-  \end{scope}}
-
-\newcommand{\back}[2]{%
-  \begin{scope}[xshift={(#1-1.5)*\cardw cm}, yshift={(0.5-#2)*\cardh cm}]
-    \fill[night] (0,0) rectangle (\cardw,\cardh);
-    \draw[gold, line width=2.5pt, rounded corners=4mm] (0.3,0.3) rectangle (\cardw-0.3,\cardh-0.3);
-    \node at (\cardw/2,\cardh/2+0.6) {\twemoji[height=2.6cm]{1f92a}};
-    \node[font=\Huge\bfseries, text=gold] at (\cardw/2,2.2) {Knasregel};
-    \node[font=\small, text=white] at (\cardw/2,1.2) {Mästarjakten};
-  \end{scope}}
-
-% Tomt kort för en egen knasregel
-\newcommand{\egen}[2]{\card{#1}{#2}{270f}{\normalsize\mdseries Egen knasregel:\\[6mm]\rule{4.5cm}{0.4pt}\\[6mm]\rule{4.5cm}{0.4pt}}}
+% Cards are placed in a 3x3 grid centered on the page, filled row by row
+\newcounter{kn}
+\newcommand{\placera}[3][white]{%
+  \pgfmathtruncatemacro{\kol}{mod(\value{kn},3)}%
+  \pgfmathtruncatemacro{\rad}{div(\value{kn},3)}%
+  \begin{scope}[xshift={(\kol-1.5)*\cardw cm}, yshift={(0.5-\rad)*\cardh cm}] \kortbild[#1]{#2}{#3} \end{scope}%
+  \stepcounter{kn}}
+\newcommand{\baksidor}{%
+  \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
+    \foreach \kol in {0,1,2} \foreach \rad in {0,1,2}
+      {\begin{scope}[xshift={(\kol-1.5)*\cardw cm}, yshift={(0.5-\rad)*\cardh cm}] \baksida \end{scope}}
+  \end{tikzpicture}}
 
 \begin{document}
-% Ark 1
 \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
-  \card{0}{0}{1f92b}{Ni måste viska till varandra}
-  \card{1}{0}{1f44f}{Efter varje försök måste hela gruppen klappa händerna}
-  \card{2}{0}{1f5e3}{Bara en person i taget får tala}
-  \card{0}{1}{270b}{Varje person får bara använda en av sina händer}
-  \card{1}{1}{1f64b}{Man måste räcka upp handen innan man ställer en fråga}
-  \card{2}{1}{1f3a9}{Man måste tilltala varandra med efternamn}
-  \card{0}{2}{1f44d}{Alla måste säga ``bra förslag'' när någon ger ett förslag}
-  \card{1}{2}{1f910}{Vuxna får inte prata}
-  \card[gold!35]{2}{2}{1f4a5}{Dubbel trubbel!\\[2mm]\Large Dra två nya kort. Båda gäller!}
+  \setcounter{kn}{0}\knaslistaett{\placera}
 \end{tikzpicture}
 \newpage
-\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
-  \foreach \c in {0,1,2} \foreach \r in {0,1,2} \back{\c}{\r};
-\end{tikzpicture}
+\baksidor
 \newpage
-% Ark 2
 \begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}]
-  \card{0}{0}{1f645}{Ni får inte nudda varandra}
-  \card{1}{0}{1f610}{Ni får inte skratta}
-  \card{2}{0}{1f964}{Ni får inte äta eller dricka}
-  \card{0}{1}{1fa84}{Ni får inte använda magi eller trollformler}
-  \card{1}{1}{1f636}{Ni får inte säga ``ja'' eller ``nej''}
-  \card{2}{1}{1f9d2}{Barn får inte prata}
-  \card{0}{2}{1f4f5}{Ni får inte röra era telefoner (med händerna)}
-  \card{1}{2}{261d}{Ni får inte peka}
-  \card{2}{2}{1f4db}{Ni får inte säga någons (riktiga) namn}
+  \setcounter{kn}{0}\knaslistatva{\placera}
 \end{tikzpicture}
 \newpage
-\begin{tikzpicture}[remember picture, overlay, shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
-  \foreach \c in {0,1,2} \foreach \r in {0,1,2} \back{\c}{\r};
-\end{tikzpicture}
+\baksidor
 \end{document}
-
-% Fler idéer (ej använda):
-% Alla måste prata i tredje person
-% Den som pratar måste ha ögonkontakt med någon annan
-% Alla får bara prata i ord på högst tre bokstäver
-% Endast den yngsta får ge instruktioner
-% Alla instruktioner måste sjungas
-% Ni måste tala med robotröst

@@ -1,0 +1,49 @@
+% Knasregel-kort på A3: samma layout som A4 (3x3 kort per ark), förstorad till A3 (x1.41).
+% Två ark: sida 1/3 framsidor, sida 2/4 baksidor. Skriv ut dubbelsidigt (vänd längs långsidan).
+% Korten finns i knasregler-kort.tex.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[a3paper, margin=0pt]{geometry}
+\usepackage[sfdefault]{roboto}
+\usepackage{tikz}
+\usepackage{twemojis}
+\pagestyle{empty}
+\input{knasregler-kort}
+% Duplex offset of the back side [mm] for the A3 printer, measured with: python tokens.py --calibrate --paper a3
+\newcommand{\backdx}{1}
+\newcommand{\backdy}{2.5}
+\newcommand{\skala}{1.4142}  % A4 -> A3
+
+% Cards are placed in a 3x3 grid centered on the page, filled row by row
+\newcounter{kn}
+\newcommand{\placera}[3][white]{%
+  \pgfmathtruncatemacro{\kol}{mod(\value{kn},3)}%
+  \pgfmathtruncatemacro{\rad}{div(\value{kn},3)}%
+  \begin{scope}[xshift={(\kol-1.5)*\cardw cm}, yshift={(0.5-\rad)*\cardh cm}] \kortbild[#1]{#2}{#3} \end{scope}%
+  \stepcounter{kn}}
+% The offset is applied outside the scaling, so it stays in real mm
+\newcommand{\framsidor}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \begin{scope}[shift={(current page.center)}, scale=\skala, transform shape]
+      \setcounter{kn}{0}#1{\placera}
+    \end{scope}
+  \end{tikzpicture}}
+\newcommand{\baksidor}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \begin{scope}[shift={(current page.center)}, xshift=\backdx mm, yshift=\backdy mm]
+      \begin{scope}[scale=\skala, transform shape]
+        \foreach \kol in {0,1,2} \foreach \rad in {0,1,2}
+          {\begin{scope}[xshift={(\kol-1.5)*\cardw cm}, yshift={(0.5-\rad)*\cardh cm}] \baksida \end{scope}}
+      \end{scope}
+    \end{scope}
+  \end{tikzpicture}}
+
+\begin{document}
+\framsidor{\knaslistaett}
+\newpage
+\baksidor
+\newpage
+\framsidor{\knaslistatva}
+\newpage
+\baksidor
+\end{document}

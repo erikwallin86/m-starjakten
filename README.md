@@ -8,6 +8,8 @@
 | `topplista.tex` | A4 med 5-4-3-2-1-poängplatser för alla utmaningar |
 | `start.tex` | Stor grön START-knapp, läggs vid knasregel-högen |
 | `knasregler.tex` | Knasregel-kort i pokerformat: två ark, fram- och baksidor (dubbelsidigt) |
+| `knasregler-a3.tex` | Samma kort på A3: A4-layouten förstorad (3×3 per ark, kort 8,9×12,4 cm) |
+| `knasregler-kort.tex` | Knasregel-korten: text, utseende och baksida (delas av A4 och A3) |
 | `settings.tex` | Gemensamma inställningar: sekunder mellan lagen vid finalstart, antal kubbar |
 | `tokens.py` | Finalkort + facit till finalen |
 
@@ -17,6 +19,7 @@ build/finalkort/   a4/, a3/, a4_poker/, a3_poker/ (finalkort + facit per lag)
 build/testsida/    testsidor för dubbelsidig utskrift
 build/tv/          mastarjakten.pptx (make phone)
 build/utskrift_a4_x-2.5_y-3/   allt korrigerat för den lokala A4-skrivaren (make print-a4)
+build/utskrift_a3_x1_y2.5/     finalkort korrigerade för A3-skrivaren (make print-a3)
 ```
 
 ## Att skriva ut
@@ -31,6 +34,7 @@ Skriv ut i 100 % skala (inte "anpassa till sida") om inget annat står.
 | *Alternativ:* finalkort i pokerformat (6,3×8,8 cm, som knasreglerna) | `build/finalkort/a4_poker/…_v00N.pdf` (`make tokens-poker`) | 1–8 (4 ark), facit 9 | A4 | dubbelsidigt, färg | som ovan |
 | *Alternativ:* samma på A3 | `build/finalkort/a3_poker/…_v00N.pdf` | 1–4 (2 ark), facit 5 | A3 | dubbelsidigt, färg | som ovan |
 | Knasregler | `knasregler.pdf` | 1–4 | A4 | dubbelsidigt, långsidan, färg | klipp ut 18 kort, högen vid START |
+| *Alternativ:* knasregler på A3 (större kort) | `knasregler-a3.pdf` | 1–4 | A3 | dubbelsidigt, långsidan, färg | som ovan |
 | START-knapp | `start.pdf` | 1 | A4 | enkelsidigt, färg | vid knasregel-högen |
 | Topplista | `topplista.pdf` | 1 | A4 | enkelsidigt | på väggen + penna |
 | Instruktioner, en per utmaning | `info.pdf` | 16–23 | A4 (anpassa, liggande) | enkelsidigt | vid varje utmaning |
@@ -103,12 +107,13 @@ Använd värdena när du genererar korten:
 ```
 python tokens.py --offset-x 1.5 --offset-y -1
 ```
-För knasregel-korten: sätt samma värden i `\backdx` och `\backdy` i `knasregler.tex`.
+För knasregel-korten: sätt samma värden i `\backdx` och `\backdy` i `knasregler.tex` (A4) eller `knasregler-a3.tex` (A3). Korten själva finns i `knasregler-kort.tex`.
 Kontrollera korrigeringen med en korrigerad testsida, där kryssen ska hamna på 0:
 ```
 python tokens.py --calibrate --offset-x -2.5 --offset-y -3
 ```
 Med `make` sätts värdena med `OFFSET_X`/`OFFSET_Y` (`make tokens OFFSET_X=0 OFFSET_Y=0`, `make calibrate-check`).
-Förskjutningen gäller en viss skrivare och pappersstorlek. Mät om för A3.
+Förskjutningen gäller en viss skrivare och pappersstorlek. A3 har egna värden, `A3_OFFSET_X`/`A3_OFFSET_Y` (uppmätt: 1, 2.5).
 
 `make print-a4` lägger korrigerade A4-filer (finalkort lag 1–5 i båda storlekarna, kontrolltestsida, knasregler) i `build/utskrift_a4_x<OFFSET_X>_y<OFFSET_Y>/`.
+`make print-a3` lägger korrigerade A3-finalkort (vanliga och poker), knasregler och kontrolltestsida i `build/utskrift_a3_x<A3_OFFSET_X>_y<A3_OFFSET_Y>/`.
